@@ -159,7 +159,10 @@ header('Cache-Control: no-store'); // the page contains a password
 
                 <div class="kb-form">
                     <label><?php echo $locale[$lang]['kb-local'] ?>
-                        <select id="kb-local" class="form-control"><option value="fr"><?php echo $locale[$lang]['kb-fr'] ?></option></select>
+                        <select id="kb-local" class="form-control">
+                            <option value="fr"><?php echo $locale[$lang]['kb-fr'] ?></option>
+                            <option value="us"><?php echo $locale[$lang]['kb-us'] ?></option>
+                        </select>
                     </label>
                     <label><?php echo $locale[$lang]['kb-computer'] ?>
                         <select id="kb-computer" class="form-control"><option value="pc">PC</option><option value="mac">Mac</option></select>

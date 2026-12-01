@@ -21,6 +21,13 @@
         [['CAPS', 1.75], ['AC01', 1], ['AC02', 1], ['AC03', 1], ['AC04', 1], ['AC05', 1], ['AC06', 1], ['AC07', 1], ['AC08', 1], ['AC09', 1], ['AC10', 1], ['AC11', 1], ['BKSL', 1]],
         [['LFSH', 1.25], ['LSGT', 1], ['AB01', 1], ['AB02', 1], ['AB03', 1], ['AB04', 1], ['AB05', 1], ['AB06', 1], ['AB07', 1], ['AB08', 1], ['AB09', 1], ['AB10', 1], ['RTSH', 2.75]]
     ];
+    // US keyboards are ANSI: no key next to left Shift, long Enter on the home row.
+    var ROWS_ANSI = [
+        ROWS[0],
+        [['TAB', 1.5]].concat(ROWS[1].slice(1, 13), [['BKSL', 1.5]]),
+        [['CAPS', 1.75]].concat(ROWS[2].slice(1, 12), [['RTRN', 2.25]]),
+        [['LFSH', 2.25]].concat(ROWS[3].slice(2, 12), [['RTSH', 2.75]])
+    ];
     var BOTTOM = {
         pc: [['LCTL', 1.5], ['LWIN', 1.25], ['LALT', 1.25], ['SPCE', 5.75], ['RALT', 1.25], ['RWIN', 1.25], ['MENU', 1.25], ['RCTL', 1.5]],
         mac: [['LCTL', 1.5], ['LALT', 1.5], ['LWIN', 1.75], ['SPCE', 6.5], ['RWIN', 1.75], ['RALT', 1.5], ['RCTL', 0.5]]
@@ -71,7 +78,10 @@
     }
 
     function localLayout() {
-        return LAYOUTS[form.local.value + '-' + form.computer.value];
+        return LAYOUTS[form.local.value === 'us' ? 'us' : form.local.value + '-' + form.computer.value];
+    }
+    function isAnsi() {
+        return form.local.value === 'us';
     }
     function remoteLayout() {
         return LAYOUTS[form.remote.value];
@@ -84,6 +94,9 @@
             return {key: 'SPCE', level: 0};
         }
         Object.keys(layout).forEach(function (key) {
+            if (isAnsi() && key === 'LSGT') {
+                return; // no such key on a US keyboard
+            }
             (layout[key] || []).forEach(function (symbol, level) {
                 if (plain(symbol) !== ch) {
                     return;
@@ -111,7 +124,8 @@
         return [levels[1], levels[0]].filter(Boolean).map(plain).join(' ');
     }
     function modifier(level) {
-        return level === 1 ? T.shift : (level === 2 ? T['altgr-' + form.computer.value] : '');
+        var altgr = T['altgr-' + form.local.value + '-' + form.computer.value] || T['altgr-' + form.computer.value];
+        return level === 1 ? T.shift : (level === 2 ? altgr : '');
     }
 
     function kbd(text) {
@@ -184,7 +198,7 @@
         var local = localLayout()[key], remote = remoteLayout()[key];
         if (local === undefined) {
             el.classList.add('kb-mod');
-            el.textContent = MOD_LABELS[form.computer.value][key] || '';
+            el.textContent = key === 'RALT' && isAnsi() && form.computer.value === 'pc' ? 'Alt' : MOD_LABELS[form.computer.value][key] || '';
             return el;
         }
         var letter = isLetter(local);
@@ -201,7 +215,7 @@
         var computer = form.computer.value, main = document.createElement('div'), pad = document.createElement('div');
         board.textContent = '';
         main.className = 'kb-main';
-        ROWS.concat([BOTTOM[computer]]).forEach(function (row) {
+        (isAnsi() ? ROWS_ANSI : ROWS).concat([BOTTOM[computer]]).forEach(function (row) {
             row.forEach(function (k) { main.appendChild(cap(k[0], k[1], k[2])); });
         });
         pad.className = 'kb-pad';
@@ -258,7 +272,14 @@
         } else if (name === 'computer' && /Mac/i.test(navigator.platform || navigator.userAgent)) {
             form[name].value = 'mac';
         }
-        form[name].addEventListener('change', function () { store(name, form[name].value); renderBoard(); });
+        form[name].addEventListener('change', function () {
+            if (name === 'local') {
+                form.remote.value = form.local.value === 'us' ? 'fr-pc' : 'us';
+                store('remote', form.remote.value);
+            }
+            store(name, form[name].value);
+            renderBoard();
+        });
     });
     form.text.addEventListener('input', function () { selected = Math.max(0, Array.from(form.text.value).length - 1); renderSteps(); });
     renderBoard();

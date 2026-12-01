@@ -31,7 +31,7 @@ $locale['FR']['kb-us']         = 'Anglais US (QWERTY)';
 $locale['FR']['kb-text']       = 'Texte à obtenir sur le terminal';
 $locale['FR']['kb-legend']     = 'En blanc : ce qui est écrit sur votre touche. En jaune : ce que reçoit le terminal.';
 $locale['FR']['kb-note']       = 'Pavé numérique : activer Verr Num sur le terminal. Correspondances Mac établies d’après les tables de clavier de Linux.';
-$locale['FR']['kb-js']         = array('shift' => 'Maj', 'altgr-pc' => 'AltGr', 'altgr-mac' => '⌥ droite', 'then' => 'puis', 'or' => 'ou', 'keypad' => 'pavé', 'space' => 'Espace', 'missing' => 'impossible sur ce terminal');
+$locale['FR']['kb-js']         = array('shift' => 'Maj', 'altgr-pc' => 'AltGr', 'altgr-mac' => '⌥ droite', 'altgr-us-pc' => 'Alt droite', 'then' => 'puis', 'or' => 'ou', 'keypad' => 'pavé', 'space' => 'Espace', 'missing' => 'impossible sur ce terminal');
 
 
 
@@ -66,4 +66,4 @@ $locale['EN']['kb-us']         = 'US English (QWERTY)';
 $locale['EN']['kb-text']       = 'Text to get on the terminal';
 $locale['EN']['kb-legend']     = 'White: what is printed on your key. Yellow: what the terminal receives.';
 $locale['EN']['kb-note']       = 'Numeric keypad: turn Num Lock on on the terminal. Mac mappings based on the Linux keyboard tables.';
-$locale['EN']['kb-js']         = array('shift' => 'Shift', 'altgr-pc' => 'AltGr', 'altgr-mac' => 'right ⌥', 'then' => 'then', 'or' => 'or', 'keypad' => 'keypad', 'space' => 'Space', 'missing' => 'not possible on this terminal');
+$locale['EN']['kb-js']         = array('shift' => 'Shift', 'altgr-pc' => 'AltGr', 'altgr-mac' => 'right ⌥', 'altgr-us-pc' => 'right Alt', 'then' => 'then', 'or' => 'or', 'keypad' => 'keypad', 'space' => 'Space', 'missing' => 'not possible on this terminal');
