@@ -308,7 +308,21 @@
     // system of the visitor (Client Hints when available, older properties otherwise); a saved choice wins
     var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent;
     form.computer.value = computer === 'pc' || computer === 'mac' ? computer : (/mac/i.test(platform) ? 'mac' : 'pc');
-    form.local.addEventListener('change', function () { pairRemote(); renderBoard(); });
+    var localTouched = false;
+    form.local.addEventListener('change', function () { localTouched = true; pairRemote(); renderBoard(); });
+
+    // actual layout when the browser exposes it (Chrome, Edge): AZERTY or US-style QWERTY, otherwise page language
+    if (navigator.keyboard && navigator.keyboard.getLayoutMap) {
+        navigator.keyboard.getLayoutMap().then(function (map) {
+            var keys = ['KeyQ', 'KeyW', 'KeyY', 'Semicolon'].map(function (code) { return map.get(code); }).join('');
+            var detected = keys === 'azym' ? 'fr' : (keys === 'qwy;' ? 'us' : null);
+            if (detected && !localTouched && detected !== form.local.value) {
+                form.local.value = detected;
+                pairRemote();
+                renderBoard();
+            }
+        }).catch(function () { /* not allowed here: keep the page language */ });
+    }
     form.remote.addEventListener('change', renderBoard);
     form.computer.addEventListener('change', function () { store('computer', form.computer.value); renderBoard(); });
     form.text.addEventListener('input', function () {
