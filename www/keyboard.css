@@ -324,3 +324,8 @@ body {
     padding: 1rem .75rem;
   }
 }
+
+.kb-separator {
+  margin: 1.25rem 0 1rem;
+  border-top: 1px solid rgba(255, 255, 255, .15);
+}

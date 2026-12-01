@@ -198,6 +198,7 @@ header('Cache-Control: no-store'); // the page contains a password
                     <button type="button" id="kb-next" class="kb-chevron" aria-label="<?php echo $locale[$lang]['kb-next'] ?>" title="<?php echo $locale[$lang]['kb-next'] ?>">›</button>
                 </div>
                 <p id="kb-position" class="kb-position"></p>
+                <hr class="kb-separator">
                 <div id="kb-board" class="kb-board" aria-hidden="true"></div>
                 <p class="kb-legend"><?php echo $locale[$lang]['kb-legend'] ?><br><?php echo $locale[$lang]['kb-note'] ?></p>
             </section>
