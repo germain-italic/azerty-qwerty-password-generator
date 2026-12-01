@@ -191,7 +191,13 @@ header('Cache-Control: no-store'); // the page contains a password
                     </label>
                 </div>
 
-                <p class="kb-hint"><?php echo $locale[$lang]['kb-hint'] ?></p>
+                <div class="kb-nav">
+                    <p class="kb-hint"><?php echo $locale[$lang]['kb-hint'] ?></p>
+                    <div class="btn-group btn-group-sm">
+                        <button type="button" id="kb-prev" class="btn btn-outline-light">← <?php echo $locale[$lang]['kb-prev'] ?></button>
+                        <button type="button" id="kb-next" class="btn btn-outline-light"><?php echo $locale[$lang]['kb-next'] ?> →</button>
+                    </div>
+                </div>
                 <ol id="kb-steps" class="kb-steps" aria-live="polite"></ol>
                 <div id="kb-board" class="kb-board" aria-hidden="true"></div>
                 <p class="kb-legend"><?php echo $locale[$lang]['kb-legend'] ?><br><?php echo $locale[$lang]['kb-note'] ?></p>

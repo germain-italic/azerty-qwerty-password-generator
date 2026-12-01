@@ -58,6 +58,7 @@
     };
     var board = document.getElementById('kb-board');
     var steps = document.getElementById('kb-steps');
+    var nav = {prev: document.getElementById('kb-prev'), next: document.getElementById('kb-next')};
     var selected = -1; // character whose keys are shown, -1: none
     var revealAll = false; // eye button: every character and its keys shown
 
@@ -154,7 +155,10 @@
             // one character at a time: a click shows it and hides the others, a second click hides it
             button.addEventListener('click', function () { selected = selected === i ? -1 : i; renderSteps(); });
             li.className = i === selected ? 'active' : '';
-            li.addEventListener('click', function (e) { if (e.target === li || e.target.closest('.kb-combo')) { button.click(); } });
+            var rank = li.appendChild(document.createElement('span'));
+            rank.className = 'kb-rank';
+            rank.textContent = (i + 1) + '.';
+            li.addEventListener('click', function (e) { if (e.target === li || e.target.closest('.kb-combo, .kb-rank')) { button.click(); } });
             li.appendChild(button);
             var combo = li.appendChild(document.createElement('span'));
             combo.className = 'kb-combo';
@@ -184,7 +188,28 @@
             steps.appendChild(li);
         });
         highlight(selected < 0 ? undefined : chars[selected]);
+        nav.prev.disabled = selected <= 0;
+        nav.next.disabled = selected >= chars.length - 1;
     }
+
+    // step by step: previous / next character, buttons or arrow keys
+    function move(delta) {
+        var count = Array.from(form.text.value).slice(0, 64).length;
+        selected = Math.min(count - 1, Math.max(0, selected + delta));
+        renderSteps();
+        var active = steps.querySelector('.kb-char.active');
+        if (active && steps.contains(document.activeElement)) {
+            active.focus();
+        }
+    }
+    nav.prev.addEventListener('click', function () { move(-1); });
+    nav.next.addEventListener('click', function () { move(1); });
+    steps.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+            e.preventDefault();
+            move(e.key === 'ArrowRight' ? 1 : -1);
+        }
+    });
 
     function label(el, className, text) {
         if (text) {
