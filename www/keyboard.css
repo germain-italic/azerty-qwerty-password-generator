@@ -40,26 +40,65 @@ body {
 }
 
 .kb-steps {
-  display: flex;
-  flex-wrap: wrap;
-  gap: .25rem 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+  gap: .4rem;
   padding: 0;
   list-style: none;
   font-size: .9rem;
 }
 
+.kb-steps li {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .3rem .5rem;
+  border: 1px solid #555;
+  border-radius: .3rem;
+  background: #3a3a3a;
+  cursor: pointer;
+}
+
+.kb-steps li.active {
+  border-color: var(--accent);
+}
+
+.kb-combo {
+  flex: 1;
+  padding-left: .6rem;
+  border-left: 1px solid #666;
+}
+
 .kb-steps kbd {
   background: #555;
+  white-space: nowrap;
+}
+
+.kb-alt {
+  display: block;
+  margin-top: .15rem;
+  font-size: .8rem;
+  color: rgba(255, 255, 255, .6);
+}
+
+.kb-alt kbd {
+  font-size: .75rem;
+}
+
+.kb-missing {
+  color: #ff8a80;
 }
 
 .kb-char {
-  min-width: 1.8rem;
-  padding: 0 .3rem;
+  flex: none;
+  min-width: 2rem;
+  padding: .1rem .3rem;
   border: 1px solid #888;
   border-radius: .2rem;
   background: transparent;
   color: #fff;
   font-family: monospace;
+  font-size: 1rem;
 }
 
 .kb-char.active {

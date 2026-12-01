@@ -134,24 +134,30 @@
             button.textContent = ch === ' ' ? '␣' : ch;
             button.setAttribute('aria-pressed', i === selected ? 'true' : 'false');
             button.addEventListener('click', function () { selected = i; renderSteps(); });
+            li.className = i === selected ? 'active' : '';
+            li.addEventListener('click', function (e) { if (e.target === li || e.target.closest('.kb-combo')) { button.click(); } });
             li.appendChild(button);
-            li.appendChild(document.createTextNode(' → '));
+            var combo = li.appendChild(document.createElement('span'));
+            combo.className = 'kb-combo';
             if (!found && !pad) {
-                li.appendChild(document.createTextNode(T.missing));
+                combo.className += ' kb-missing';
+                combo.textContent = T.missing;
             } else if (found) {
                 if (found.level) {
-                    li.appendChild(kbd(modifier(found.level)));
-                    li.appendChild(document.createTextNode(' + '));
+                    combo.appendChild(kbd(modifier(found.level)));
+                    combo.appendChild(document.createTextNode(' + '));
                 }
-                li.appendChild(kbd(keyName(found.key)));
+                combo.appendChild(kbd(keyName(found.key)));
                 if (found.dead) {
-                    li.appendChild(document.createTextNode(' ' + T.then + ' '));
-                    li.appendChild(kbd(T.space));
+                    combo.appendChild(document.createTextNode(' ' + T.then + ' '));
+                    combo.appendChild(kbd(T.space));
                 }
             }
             if (pad) {
-                li.appendChild(document.createTextNode((found ? ' ' + T.or + ' ' : '') + T.keypad + ' '));
-                li.appendChild(kbd(ch));
+                var alt = combo.appendChild(document.createElement('span'));
+                alt.className = 'kb-alt';
+                alt.textContent = (found ? T.or + ' ' : '') + T.keypad + ' ';
+                alt.appendChild(kbd(ch));
             }
             steps.appendChild(li);
         });
