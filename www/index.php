@@ -150,7 +150,7 @@ header('Cache-Control: no-store'); // the page contains a password
                 <div class="d-flex justify-content-center mt-3 full-width">
                     <div class="p-1 col-auto">
                         <div class="input-group">
-                            <input id="password" class="form-control" type="password" autocomplete="off" spellcheck="false" maxlength="128" placeholder="<?php echo $locale[$lang]['pass-placeholder'] ?>" value="<?php echo htmlspecialchars($pass, ENT_QUOTES) ?>" size="<?php echo max(22, strlen($pass)) ?>">
+                            <input id="password" class="form-control masked" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore maxlength="128" placeholder="<?php echo $locale[$lang]['pass-placeholder'] ?>" value="<?php echo htmlspecialchars($pass, ENT_QUOTES) ?>" size="<?php echo max(22, strlen($pass)) ?>">
                             <div class="input-group-append">
                             <button type="button" class="btn btn-outline-light reveal" data-reveal="password" aria-pressed="false" aria-label="<?php echo $locale[$lang]['show'] ?>" title="<?php echo $locale[$lang]['show'] ?>" data-show="<?php echo $locale[$lang]['show'] ?>" data-hide="<?php echo $locale[$lang]['hide'] ?>">
                                 <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -213,12 +213,20 @@ header('Cache-Control: no-store'); // the page contains a password
 
     <script src="keyboard.js"></script>
     <script>
-        // eye buttons: show or hide the field named in data-reveal; the field receives a "reveal" event
+        // eye buttons: show or hide the field named in data-reveal; the field receives a "reveal" event.
+        // Masked by CSS on a text field, not type="password": browsers never offer to save it.
+        var cssMask = window.CSS && CSS.supports('-webkit-text-security', 'disc');
         Array.prototype.forEach.call(document.querySelectorAll('[data-reveal]'), function (button) {
             var field = document.getElementById(button.getAttribute('data-reveal'));
+            if (!cssMask) {
+                field.type = 'password'; // fallback where text-security is unsupported
+            }
             button.addEventListener('click', function () {
-                var shown = field.type === 'password';
-                field.type = shown ? 'text' : 'password';
+                var shown = field.classList.contains('masked');
+                field.classList.toggle('masked', !shown);
+                if (!cssMask) {
+                    field.type = shown ? 'text' : 'password';
+                }
                 button.classList.toggle('revealed', shown);
                 button.setAttribute('aria-pressed', shown ? 'true' : 'false');
                 button.title = button.getAttribute(shown ? 'data-hide' : 'data-show');

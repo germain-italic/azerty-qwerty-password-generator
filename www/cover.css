@@ -134,3 +134,9 @@ body {
     display: none;
   }
 }
+
+/* password masked without type="password" (no "save password" prompt) */
+#password.masked {
+  -webkit-text-security: disc;
+  text-security: disc;
+}
