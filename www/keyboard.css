@@ -50,6 +50,7 @@ body {
 
 .kb-steps li {
   display: flex;
+  min-height: 3.5rem; /* room for a revealed combination and its keypad line: no jump on reveal */
   align-items: center;
   gap: .6rem;
   padding: .3rem .5rem;
