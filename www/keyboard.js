@@ -191,6 +191,20 @@
         highlight(selected < 0 ? undefined : chars[selected]);
         nav.prev.disabled = selected <= 0;
         nav.next.disabled = selected >= chars.length - 1;
+        slide(chars.length);
+    }
+
+    // carousel: only VISIBLE characters on screen, centred on the selected one
+    var VISIBLE = 3;
+    function slide(count) {
+        var first = Math.max(0, Math.min(selected - 1, count - VISIBLE));
+        steps.style.transform = 'translateX(calc(' + (-first) + ' * (100% + .4rem) / ' + VISIBLE + '))';
+        Array.prototype.forEach.call(steps.children, function (li, i) {
+            var visible = i >= first && i < first + VISIBLE;
+            li.setAttribute('aria-hidden', visible ? 'false' : 'true');
+            li.querySelector('.kb-char').tabIndex = visible ? 0 : -1;
+        });
+        document.getElementById('kb-position').textContent = count ? (selected < 0 ? '' : (selected + 1) + ' / ') + count + ' ' + T.chars : '';
     }
 
     // step by step: previous / next character, buttons or arrow keys

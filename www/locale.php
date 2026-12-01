@@ -22,7 +22,7 @@ $locale['FR']['submit']        = 'Générer';
 $locale['FR']['copy']          = 'Copier';
 $locale['FR']['show']          = 'Afficher';
 $locale['FR']['hide']          = 'Masquer';
-$locale['FR']['kb-hint']       = 'À taper dans l’ordre 1, 2, 3… Cliquer sur un caractère, ou sur Suivant, pour afficher ses touches.';
+$locale['FR']['kb-hint']       = 'À taper dans l’ordre 1, 2, 3… Cliquer sur un caractère, ou sur ›, pour afficher ses touches.';
 $locale['FR']['kb-prev']       = 'Précédent';
 $locale['FR']['kb-next']       = 'Suivant';
 $locale['FR']['error']         = 'Erreur';
@@ -44,7 +44,7 @@ $locale['FR']['kb-fr-pc']      = 'Français (AZERTY, PC)';
 $locale['FR']['kb-us']         = 'Anglais US (QWERTY)';
 $locale['FR']['kb-legend']     = 'En blanc : ce qui est écrit sur votre touche. En jaune : ce que reçoit le terminal.';
 $locale['FR']['kb-note']       = 'Pavé numérique : activer Verr Num sur le terminal. Correspondances Mac établies d’après les tables de clavier de Linux.';
-$locale['FR']['kb-js']         = array('shift' => 'Maj', 'altgr-pc' => 'AltGr', 'altgr-mac' => '⌥ droite', 'altgr-us-pc' => 'Alt droite', 'then' => 'puis', 'or' => 'ou', 'keypad' => 'pavé', 'space' => 'Espace', 'missing' => 'impossible sur ce terminal');
+$locale['FR']['kb-js']         = array('shift' => 'Maj', 'altgr-pc' => 'AltGr', 'altgr-mac' => '⌥ droite', 'altgr-us-pc' => 'Alt droite', 'then' => 'puis', 'or' => 'ou', 'keypad' => 'pavé', 'space' => 'Espace', 'chars' => 'caractères', 'missing' => 'impossible sur ce terminal');
 
 
 
@@ -70,7 +70,7 @@ $locale['EN']['submit']        = 'Generate';
 $locale['EN']['copy']          = 'Copy';
 $locale['EN']['show']          = 'Show';
 $locale['EN']['hide']          = 'Hide';
-$locale['EN']['kb-hint']       = 'Type in order 1, 2, 3… Click a character, or Next, to show its keys.';
+$locale['EN']['kb-hint']       = 'Type in order 1, 2, 3… Click a character, or ›, to show its keys.';
 $locale['EN']['kb-prev']       = 'Previous';
 $locale['EN']['kb-next']       = 'Next';
 $locale['EN']['error']         = 'Error';
@@ -92,4 +92,4 @@ $locale['EN']['kb-fr-pc']      = 'French (AZERTY, PC)';
 $locale['EN']['kb-us']         = 'US English (QWERTY)';
 $locale['EN']['kb-legend']     = 'White: what is printed on your key. Yellow: what the terminal receives.';
 $locale['EN']['kb-note']       = 'Numeric keypad: turn Num Lock on on the terminal. Mac mappings based on the Linux keyboard tables.';
-$locale['EN']['kb-js']         = array('shift' => 'Shift', 'altgr-pc' => 'AltGr', 'altgr-mac' => 'right ⌥', 'altgr-us-pc' => 'right Alt', 'then' => 'then', 'or' => 'or', 'keypad' => 'keypad', 'space' => 'Space', 'missing' => 'not possible on this terminal');
+$locale['EN']['kb-js']         = array('shift' => 'Shift', 'altgr-pc' => 'AltGr', 'altgr-mac' => 'right ⌥', 'altgr-us-pc' => 'right Alt', 'then' => 'then', 'or' => 'or', 'keypad' => 'keypad', 'space' => 'Space', 'chars' => 'characters', 'missing' => 'not possible on this terminal');
