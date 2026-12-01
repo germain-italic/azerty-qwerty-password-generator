@@ -127,3 +127,10 @@ body {
 .full-width {
   flex-wrap: wrap;
 }
+
+/* GitHub ribbon top left (clear of the FR / EN switch), hidden on phones where it would cover the title */
+@media (max-width: 36em) {
+  .github-fork-ribbon {
+    display: none;
+  }
+}
