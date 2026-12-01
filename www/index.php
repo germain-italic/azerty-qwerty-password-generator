@@ -67,6 +67,9 @@ header('Cache-Control: no-store'); // the page contains a password
             <p class="lead"><?php echo $locale[$lang]['lead'] ?></p>
 
 
+            <section class="step" aria-labelledby="step1-title">
+                <h2 class="step-title" id="step1-title"><span class="step-num">1</span><?php echo $locale[$lang]['step1'] ?></h2>
+
             <form action="/?lang=<?php echo $lang ?>" method="POST" class="form-inline">
 
                 <div class="d-flex justify-content-center mb-3 align-items-center full-width">
@@ -161,42 +164,39 @@ header('Cache-Control: no-store'); // the page contains a password
                         <button onclick="copy()" class="btn mb-2" <?php if ($_POST) : ?>autofocus<?php endif ?>><?php echo $locale[$lang]['copy'] ?></button>
                     </div>
                 </div>
+                <p class="step-next"><a href="#kb"><?php echo $locale[$lang]['step-next'] ?> ↓</a></p>
 
             <?php endif ?>
+            </section>
 
-            <section id="kb" class="kb text-left" data-i18n="<?php echo htmlspecialchars(json_encode($locale[$lang]['kb-js']), ENT_QUOTES) ?>">
-                <h2 class="h4 text-center"><?php echo $locale[$lang]['kb-heading'] ?></h2>
-                <p class="text-center"><?php echo $locale[$lang]['kb-lead'] ?></p>
+            <section id="kb" class="step kb text-left" data-i18n="<?php echo htmlspecialchars(json_encode($locale[$lang]['kb-js']), ENT_QUOTES) ?>">
+                <h2 class="step-title"><span class="step-num">2</span><?php echo $locale[$lang]['kb-heading'] ?></h2>
+                <p class="step-lead"><?php echo $locale[$lang]['kb-lead'] ?></p>
 
-                <div class="kb-form">
-                    <label><?php echo $locale[$lang]['kb-local'] ?>
-                        <select id="kb-local" class="form-control">
-                            <option value="fr"><?php echo $locale[$lang]['kb-fr'] ?></option>
-                            <option value="us"><?php echo $locale[$lang]['kb-us'] ?></option>
-                        </select>
-                    </label>
-                    <label><?php echo $locale[$lang]['kb-computer'] ?>
-                        <select id="kb-computer" class="form-control"><option value="pc">PC</option><option value="mac">Mac</option></select>
-                    </label>
-                    <label><?php echo $locale[$lang]['kb-remote'] ?>
-                        <select id="kb-remote" class="form-control">
-                            <option value="us"><?php echo $locale[$lang]['kb-us'] ?></option>
-                            <option value="fr-pc"><?php echo $locale[$lang]['kb-fr-pc'] ?></option>
-                        </select>
-                    </label>
-                    <label class="kb-text"><?php echo $locale[$lang]['kb-text'] ?>
-                        <div class="input-group">
-                        <input id="kb-text" class="form-control" type="password" maxlength="64" autocomplete="off" spellcheck="false"
-                            value="<?php echo htmlspecialchars($pass !== '' ? $pass : 'P@ss-w0rd!', ENT_QUOTES) ?>">
-                            <div class="input-group-append">
+                <p class="kb-sentence"><?php echo strtr($locale[$lang]['kb-sentence'], array(
+                    '{local}' => '<label class="sr-only" for="kb-local">' . $locale[$lang]['kb-local'] . '</label><select id="kb-local" class="form-control form-control-sm">
+                            <option value="fr">' . $locale[$lang]['kb-fr'] . '</option>
+                            <option value="us">' . $locale[$lang]['kb-us'] . '</option>
+                        </select>',
+                    '{computer}' => '<label class="sr-only" for="kb-computer">' . $locale[$lang]['kb-computer'] . '</label><select id="kb-computer" class="form-control form-control-sm"><option value="pc">PC</option><option value="mac">Mac</option></select>',
+                    '{remote}' => '<label class="sr-only" for="kb-remote">' . $locale[$lang]['kb-remote'] . '</label><select id="kb-remote" class="form-control form-control-sm">
+                            <option value="us">' . $locale[$lang]['kb-us'] . '</option>
+                            <option value="fr-pc">' . $locale[$lang]['kb-fr-pc'] . '</option>
+                        </select>',
+                )) ?></p>
+
+                <label class="kb-text" for="kb-text"><?php echo $locale[$lang]['kb-text'] ?></label>
+                <div class="input-group">
+                    <input id="kb-text" class="form-control" type="password" maxlength="64" autocomplete="off" spellcheck="false"
+                        value="<?php echo htmlspecialchars($pass !== '' ? $pass : 'P@ss-w0rd!', ENT_QUOTES) ?>">
+                    <div class="input-group-append">
                             <button type="button" class="btn btn-outline-light reveal" data-reveal="kb-text" aria-pressed="false" aria-label="<?php echo $locale[$lang]['show'] ?>" title="<?php echo $locale[$lang]['show'] ?>" data-show="<?php echo $locale[$lang]['show'] ?>" data-hide="<?php echo $locale[$lang]['hide'] ?>">
                                 <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
                                 <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.9 10.9 0 0 1 12 5c7 0 11 7 11 7a18.6 18.6 0 0 1-3.2 4M6.6 6.6A18.4 18.4 0 0 0 1 12s4 7 11 7a10.6 10.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
                             </button>
                             </div>
-                        </div>
-                    </label>
                 </div>
+                <p class="kb-source"><?php echo $locale[$lang][$pass !== '' ? 'kb-from-pass' : 'kb-from-demo'] ?></p>
 
                 <div class="kb-nav">
                     <p class="kb-hint"><?php echo $locale[$lang]['kb-hint'] ?></p>
