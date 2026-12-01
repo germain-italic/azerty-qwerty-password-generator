@@ -23,6 +23,7 @@ header('Cache-Control: no-store'); // the page contains a password
         integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
 
     <link href="cover.css" rel="stylesheet">
+    <link href="keyboard.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-fork-ribbon-css/0.2.3/gh-fork-ribbon.min.css" />
 
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
@@ -152,6 +153,34 @@ header('Cache-Control: no-store'); // the page contains a password
 
             <?php endif ?>
 
+            <section id="kb" class="kb text-left" data-i18n="<?php echo htmlspecialchars(json_encode($locale[$lang]['kb-js']), ENT_QUOTES) ?>">
+                <h2 class="h4 text-center"><?php echo $locale[$lang]['kb-heading'] ?></h2>
+                <p class="text-center"><?php echo $locale[$lang]['kb-lead'] ?></p>
+
+                <div class="kb-form">
+                    <label><?php echo $locale[$lang]['kb-local'] ?>
+                        <select id="kb-local" class="form-control"><option value="fr"><?php echo $locale[$lang]['kb-fr'] ?></option></select>
+                    </label>
+                    <label><?php echo $locale[$lang]['kb-computer'] ?>
+                        <select id="kb-computer" class="form-control"><option value="pc">PC</option><option value="mac">Mac</option></select>
+                    </label>
+                    <label><?php echo $locale[$lang]['kb-remote'] ?>
+                        <select id="kb-remote" class="form-control">
+                            <option value="us"><?php echo $locale[$lang]['kb-us'] ?></option>
+                            <option value="fr-pc"><?php echo $locale[$lang]['kb-fr-pc'] ?></option>
+                        </select>
+                    </label>
+                    <label class="kb-text"><?php echo $locale[$lang]['kb-text'] ?>
+                        <input id="kb-text" class="form-control" type="text" maxlength="64" autocomplete="off" spellcheck="false"
+                            value="<?php echo htmlspecialchars($pass !== '' ? $pass : 'P@ss-w0rd!', ENT_QUOTES) ?>">
+                    </label>
+                </div>
+
+                <ol id="kb-steps" class="kb-steps" aria-live="polite"></ol>
+                <div id="kb-board" class="kb-board" aria-hidden="true"></div>
+                <p class="kb-legend"><?php echo $locale[$lang]['kb-legend'] ?><br><?php echo $locale[$lang]['kb-note'] ?></p>
+            </section>
+
         </main>
 
         <footer class="mastfoot mt-auto">
@@ -162,6 +191,7 @@ header('Cache-Control: no-store'); // the page contains a password
     </div>
 
 
+    <script src="keyboard.js"></script>
     <script>
         function copy() {
             var copyText = document.getElementById('password');

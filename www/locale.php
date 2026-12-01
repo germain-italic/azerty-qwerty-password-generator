@@ -20,6 +20,18 @@ $locale['FR']['copy']          = 'Copier';
 $locale['FR']['error']         = 'Erreur';
 $locale['FR']['fork']          = 'Forker sur GitHub';
 $locale['FR']['credits']       = 'Réalisé par <a href="https://github.com/germain-italic" target="_blank">Germain-Italic</a>';
+$locale['FR']['kb-heading']    = 'Taper sur un terminal distant';
+$locale['FR']['kb-lead']       = 'Console KVM, BIOS, machine virtuelle, bureau à distance : une touche envoie sa position, et c’est la disposition du terminal qui décide du caractère obtenu.';
+$locale['FR']['kb-local']      = 'Mon clavier';
+$locale['FR']['kb-computer']   = 'Mon ordinateur';
+$locale['FR']['kb-remote']     = 'Le terminal distant';
+$locale['FR']['kb-fr']         = 'Français (AZERTY)';
+$locale['FR']['kb-fr-pc']      = 'Français (AZERTY, PC)';
+$locale['FR']['kb-us']         = 'Anglais US (QWERTY)';
+$locale['FR']['kb-text']       = 'Texte à obtenir sur le terminal';
+$locale['FR']['kb-legend']     = 'En blanc : ce qui est écrit sur votre touche. En jaune : ce que reçoit le terminal.';
+$locale['FR']['kb-note']       = 'Pavé numérique : activer Verr Num sur le terminal. Correspondances Mac établies d’après les tables de clavier de Linux.';
+$locale['FR']['kb-js']         = array('shift' => 'Maj', 'altgr-pc' => 'AltGr', 'altgr-mac' => '⌥ droite', 'then' => 'puis', 'or' => 'ou', 'keypad' => 'pavé', 'space' => 'Espace', 'missing' => 'impossible sur ce terminal');
 
 
 
@@ -43,3 +55,15 @@ $locale['EN']['copy']          = 'Copy';
 $locale['EN']['error']         = 'Error';
 $locale['EN']['fork']          = 'Fork me on GitHub';
 $locale['EN']['credits']       = 'Made by <a href="https://github.com/germain-italic" target="_blank">Germain-Italic</a>';
+$locale['EN']['kb-heading']    = 'Typing on a remote terminal';
+$locale['EN']['kb-lead']       = 'KVM console, BIOS, virtual machine, remote desktop: a key sends its position, and the terminal’s layout decides which character you get.';
+$locale['EN']['kb-local']      = 'My keyboard';
+$locale['EN']['kb-computer']   = 'My computer';
+$locale['EN']['kb-remote']     = 'Remote terminal';
+$locale['EN']['kb-fr']         = 'French (AZERTY)';
+$locale['EN']['kb-fr-pc']      = 'French (AZERTY, PC)';
+$locale['EN']['kb-us']         = 'US English (QWERTY)';
+$locale['EN']['kb-text']       = 'Text to get on the terminal';
+$locale['EN']['kb-legend']     = 'White: what is printed on your key. Yellow: what the terminal receives.';
+$locale['EN']['kb-note']       = 'Numeric keypad: turn Num Lock on on the terminal. Mac mappings based on the Linux keyboard tables.';
+$locale['EN']['kb-js']         = array('shift' => 'Shift', 'altgr-pc' => 'AltGr', 'altgr-mac' => 'right ⌥', 'then' => 'then', 'or' => 'or', 'keypad' => 'keypad', 'space' => 'Space', 'missing' => 'not possible on this terminal');
