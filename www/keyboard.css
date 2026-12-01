@@ -210,3 +210,28 @@ body {
 .kb-form .input-group {
   flex-wrap: nowrap;
 }
+
+.kb-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem 1rem;
+  margin-bottom: .5rem;
+}
+
+.kb-nav .kb-hint {
+  margin: 0;
+}
+
+.kb-rank {
+  flex: none;
+  min-width: 1.6rem;
+  color: rgba(255, 255, 255, .5);
+  font-size: .8rem;
+  text-align: right;
+}
+
+.kb-steps li.active .kb-rank {
+  color: var(--accent);
+}
