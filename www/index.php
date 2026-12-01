@@ -237,6 +237,14 @@ header('Cache-Control: no-store'); // the page contains a password
             });
         });
 
+        // after a generation (POST), the history entry becomes a plain GET: reloading shows an empty form
+        // instead of the browser's "resubmit the form?" prompt, and the password is not generated again
+        <?php if ($_SERVER['REQUEST_METHOD'] === 'POST') : ?>
+        if (window.history && history.replaceState) {
+            history.replaceState(null, '', location.href);
+        }
+        <?php endif ?>
+
         function copy() {
             var copyText = document.getElementById('password');
 
