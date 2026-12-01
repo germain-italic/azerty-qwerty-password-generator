@@ -43,7 +43,7 @@ header('Cache-Control: no-store'); // the page contains a password
 
 <body class="text-center">
 
-    <a class="github-fork-ribbon" href="https://github.com/germain-italic/azerty-qwerty-password-generator/fork" data-ribbon="<?php echo $locale[$lang]['fork'] ?>" title="<?php echo $locale[$lang]['fork'] ?>" target="_blank"><?php echo $locale[$lang]['fork'] ?></a>
+    <a class="github-fork-ribbon left-top" href="https://github.com/germain-italic/azerty-qwerty-password-generator/fork" data-ribbon="<?php echo $locale[$lang]['fork'] ?>" title="<?php echo $locale[$lang]['fork'] ?>" target="_blank"><?php echo $locale[$lang]['fork'] ?></a>
 
     <div class="cover-container d-flex h-100 p-3 mx-auto flex-column">
         <header class="masthead mb-auto">
