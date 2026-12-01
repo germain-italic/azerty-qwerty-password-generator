@@ -171,3 +171,42 @@ body {
   font-size: .8rem;
   color: rgba(255, 255, 255, .6);
 }
+
+.kb-hint {
+  font-size: .85rem;
+  color: rgba(255, 255, 255, .6);
+}
+
+.kb-hidden {
+  color: rgba(255, 255, 255, .4);
+  letter-spacing: .1em;
+}
+
+/* eye button */
+.reveal {
+  display: flex;
+  align-items: center;
+  padding: 0 .6rem;
+}
+
+.reveal svg {
+  width: 1.2rem;
+  height: 1.2rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.reveal .eye-off,
+.reveal.revealed .eye-on {
+  display: none;
+}
+
+.reveal.revealed .eye-off {
+  display: inline;
+}
+
+.kb-form .input-group {
+  flex-wrap: nowrap;
+}

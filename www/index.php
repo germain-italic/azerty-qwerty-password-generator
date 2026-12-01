@@ -140,7 +140,15 @@ header('Cache-Control: no-store'); // the page contains a password
             <?php if ($_POST) : ?>
                 <div class="d-flex justify-content-center mt-3 full-width">
                     <div class="p-1 col-auto">
-                        <input id="password" class="form-control" type="text" value="<?php echo htmlspecialchars($pass, ENT_QUOTES) ?>" size="<?php echo max(1, strlen($pass)) ?>">
+                        <div class="input-group">
+                            <input id="password" class="form-control" type="password" autocomplete="off" readonly value="<?php echo htmlspecialchars($pass, ENT_QUOTES) ?>" size="<?php echo max(1, strlen($pass)) ?>">
+                            <div class="input-group-append">
+                            <button type="button" class="btn btn-outline-light reveal" data-reveal="password" aria-pressed="false" aria-label="<?php echo $locale[$lang]['show'] ?>" title="<?php echo $locale[$lang]['show'] ?>" data-show="<?php echo $locale[$lang]['show'] ?>" data-hide="<?php echo $locale[$lang]['hide'] ?>">
+                                <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                                <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.9 10.9 0 0 1 12 5c7 0 11 7 11 7a18.6 18.6 0 0 1-3.2 4M6.6 6.6A18.4 18.4 0 0 0 1 12s4 7 11 7a10.6 10.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                            </button>
+                            </div>
+                        </div>
                     </div>
                     <div class="p-1 col-auto">
                         <button onclick="copy()" class="btn mb-2" <?php if ($_POST) : ?>autofocus<?php endif ?>><?php echo $locale[$lang]['copy'] ?></button>
@@ -170,11 +178,20 @@ header('Cache-Control: no-store'); // the page contains a password
                         </select>
                     </label>
                     <label class="kb-text"><?php echo $locale[$lang]['kb-text'] ?>
-                        <input id="kb-text" class="form-control" type="text" maxlength="64" autocomplete="off" spellcheck="false"
+                        <div class="input-group">
+                        <input id="kb-text" class="form-control" type="password" maxlength="64" autocomplete="off" spellcheck="false"
                             value="<?php echo htmlspecialchars($pass !== '' ? $pass : 'P@ss-w0rd!', ENT_QUOTES) ?>">
+                            <div class="input-group-append">
+                            <button type="button" class="btn btn-outline-light reveal" data-reveal="kb-text" aria-pressed="false" aria-label="<?php echo $locale[$lang]['show'] ?>" title="<?php echo $locale[$lang]['show'] ?>" data-show="<?php echo $locale[$lang]['show'] ?>" data-hide="<?php echo $locale[$lang]['hide'] ?>">
+                                <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
+                                <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.9 10.9 0 0 1 12 5c7 0 11 7 11 7a18.6 18.6 0 0 1-3.2 4M6.6 6.6A18.4 18.4 0 0 0 1 12s4 7 11 7a10.6 10.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                            </button>
+                            </div>
+                        </div>
                     </label>
                 </div>
 
+                <p class="kb-hint"><?php echo $locale[$lang]['kb-hint'] ?></p>
                 <ol id="kb-steps" class="kb-steps" aria-live="polite"></ol>
                 <div id="kb-board" class="kb-board" aria-hidden="true"></div>
                 <p class="kb-legend"><?php echo $locale[$lang]['kb-legend'] ?><br><?php echo $locale[$lang]['kb-note'] ?></p>
@@ -192,6 +209,20 @@ header('Cache-Control: no-store'); // the page contains a password
 
     <script src="keyboard.js"></script>
     <script>
+        // eye buttons: show or hide the field named in data-reveal; the field receives a "reveal" event
+        Array.prototype.forEach.call(document.querySelectorAll('[data-reveal]'), function (button) {
+            var field = document.getElementById(button.getAttribute('data-reveal'));
+            button.addEventListener('click', function () {
+                var shown = field.type === 'password';
+                field.type = shown ? 'text' : 'password';
+                button.classList.toggle('revealed', shown);
+                button.setAttribute('aria-pressed', shown ? 'true' : 'false');
+                button.title = button.getAttribute(shown ? 'data-hide' : 'data-show');
+                button.setAttribute('aria-label', button.title);
+                field.dispatchEvent(new CustomEvent('reveal', {detail: shown}));
+            });
+        });
+
         function copy() {
             var copyText = document.getElementById('password');
 

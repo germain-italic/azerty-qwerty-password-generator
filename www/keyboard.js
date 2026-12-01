@@ -58,7 +58,8 @@
     };
     var board = document.getElementById('kb-board');
     var steps = document.getElementById('kb-steps');
-    var selected = 0;
+    var selected = -1; // character whose keys are shown, -1: none
+    var revealAll = false; // eye button: every character and its keys shown
 
     function store(key, value) {
         try { localStorage.setItem('kb-' + key, value); } catch (e) { /* storage unavailable */ }
@@ -138,22 +139,29 @@
         var chars = Array.from(form.text.value).slice(0, 64);
         steps.textContent = '';
         if (selected >= chars.length) {
-            selected = 0;
+            selected = -1;
         }
+        steps.classList.toggle('kb-masked', !revealAll);
         chars.forEach(function (ch, i) {
             var li = document.createElement('li'), found = findKey(ch), pad = findKeypad(ch);
+            var shown = revealAll || i === selected;
             var button = document.createElement('button');
             button.type = 'button';
             button.className = 'kb-char' + (i === selected ? ' active' : '');
-            button.textContent = ch === ' ' ? '␣' : ch;
+            button.textContent = shown ? (ch === ' ' ? '␣' : ch) : '•';
             button.setAttribute('aria-pressed', i === selected ? 'true' : 'false');
-            button.addEventListener('click', function () { selected = i; renderSteps(); });
+            button.setAttribute('aria-label', (i + 1) + ' / ' + chars.length);
+            // one character at a time: a click shows it and hides the others, a second click hides it
+            button.addEventListener('click', function () { selected = selected === i ? -1 : i; renderSteps(); });
             li.className = i === selected ? 'active' : '';
             li.addEventListener('click', function (e) { if (e.target === li || e.target.closest('.kb-combo')) { button.click(); } });
             li.appendChild(button);
             var combo = li.appendChild(document.createElement('span'));
             combo.className = 'kb-combo';
-            if (!found && !pad) {
+            if (!shown) {
+                combo.className += ' kb-hidden';
+                combo.textContent = '• • •';
+            } else if (!found && !pad) {
                 combo.className += ' kb-missing';
                 combo.textContent = T.missing;
             } else if (found) {
@@ -167,7 +175,7 @@
                     combo.appendChild(kbd(T.space));
                 }
             }
-            if (pad) {
+            if (pad && shown) {
                 var alt = combo.appendChild(document.createElement('span'));
                 alt.className = 'kb-alt';
                 alt.textContent = (found ? T.or + ' ' : '') + T.keypad + ' ';
@@ -175,7 +183,7 @@
             }
             steps.appendChild(li);
         });
-        highlight(chars[selected]);
+        highlight(selected < 0 ? undefined : chars[selected]);
     }
 
     function label(el, className, text) {
@@ -276,6 +284,14 @@
     form.local.addEventListener('change', function () { pairRemote(); renderBoard(); });
     form.remote.addEventListener('change', renderBoard);
     form.computer.addEventListener('change', function () { store('computer', form.computer.value); renderBoard(); });
-    form.text.addEventListener('input', function () { selected = Math.max(0, Array.from(form.text.value).length - 1); renderSteps(); });
+    form.text.addEventListener('input', function () {
+        selected = revealAll ? Array.from(form.text.value).length - 1 : -1;
+        renderSteps();
+    });
+    form.text.addEventListener('reveal', function (e) {
+        revealAll = e.detail;
+        selected = -1;
+        renderSteps();
+    });
     renderBoard();
 }());
