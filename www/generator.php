@@ -1,54 +1,43 @@
 <?php
 
-function random_password($length, $letters, $numbers, $specials, $password = '') {
-    $chars    = $letters . $numbers . $specials;
+const PASSWORD_LENGTHS = array(1, 2, 8, 12, 16, 32, 64, 128);
 
-    // build a random string with the requested substrings
-    $password = str_shuffle(str_pad($password, $length, str_shuffle($chars)));
-
-    // set a regex pattern for every substrings
-    $required = array(
-        'letters'  => '/[a-zA-Z]/',
-        'numbers'  => '/\d/',
-        'specials' => '/\W/'
-    );
-
-    // make sure that the random string contains at least
-    // one of the each requested substrings
-    $min_requirement = false;
-    $nb_requirements = 0;
-    $orig_length = $length;
-    foreach($required as $requirement => $pattern) {
-        if (strlen($$requirement)) {
-            $min_requirement = true;
-            $nb_requirements++;
-            
-            // add characters if more substrings are required than maxlength
-            if ($nb_requirements > $orig_length) {
-                $orig_length++;
-            }
-            if (!preg_match($pattern, $password)) {
-                $password = random_password($orig_length, $letters, $numbers, $specials);
-            }
-        }
-    }
-
-    // return empty string if no substring is required
-    if (!$min_requirement) {
+/**
+ * Random password from the given character sets, drawn with a CSPRNG (random_int).
+ * Contains at least one character of each non-empty set when the length allows it.
+ */
+function random_password($length, array $sets)
+{
+    $sets = array_values(array_filter($sets, 'strlen'));
+    if (!$sets || $length < 1) {
         return '';
     }
-
-    // falls back to required maxlength
-    return substr($password, 0, $length);
+    $all = implode('', $sets);
+    $chars = array();
+    if ($length >= count($sets)) {
+        foreach ($sets as $set) {
+            $chars[] = $set[random_int(0, strlen($set) - 1)];
+        }
+    }
+    while (count($chars) < $length) {
+        $chars[] = $all[random_int(0, strlen($all) - 1)];
+    }
+    for ($i = count($chars) - 1; $i > 0; $i--) { // Fisher-Yates
+        $j = random_int(0, $i);
+        list($chars[$i], $chars[$j]) = array($chars[$j], $chars[$i]);
+    }
+    return implode('', $chars);
 }
 
-
-// request on submission
-if ($_POST) {
-    $pass = random_password(
-        $_POST['length'],
-        isset($_POST['letters'])  && $_POST['letters']  ? 'ertuiopsdfghjklxcvbnERTUIOPSDFGHJKLXCVBN' : '',
-        isset($_POST['numbers'])  && $_POST['numbers']  ? '0123456789' : '',
-        isset($_POST['specials']) && $_POST['specials'] ? '/*-+' : ''
-    );
+// request on submission: length limited to the listed values
+$pass = '';
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $length = isset($_POST['length']) && is_string($_POST['length']) ? (int) $_POST['length'] : 0;
+    if (in_array($length, PASSWORD_LENGTHS, true)) {
+        $pass = random_password($length, array(
+            !empty($_POST['letters'])  ? 'ertuiopsdfghjklxcvbnERTUIOPSDFGHJKLXCVBN' : '',
+            !empty($_POST['numbers'])  ? '0123456789' : '',
+            !empty($_POST['specials']) ? '/*-+' : '',
+        ));
+    }
 }
