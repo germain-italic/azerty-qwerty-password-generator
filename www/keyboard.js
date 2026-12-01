@@ -265,22 +265,17 @@
         }
     }
 
-    ['local', 'computer', 'remote'].forEach(function (name) {
-        var saved = stored(name);
-        if (saved && form[name].querySelector('option[value="' + saved + '"]')) {
-            form[name].value = saved;
-        } else if (name === 'computer' && /Mac/i.test(navigator.platform || navigator.userAgent)) {
-            form[name].value = 'mac';
-        }
-        form[name].addEventListener('change', function () {
-            if (name === 'local') {
-                form.remote.value = form.local.value === 'us' ? 'fr-pc' : 'us';
-                store('remote', form.remote.value);
-            }
-            store(name, form[name].value);
-            renderBoard();
-        });
-    });
+    // my keyboard follows the page language, the terminal is the other layout; PC or Mac is remembered
+    function pairRemote() {
+        form.remote.value = form.local.value === 'us' ? 'fr-pc' : 'us';
+    }
+    form.local.value = document.documentElement.lang === 'fr' ? 'fr' : 'us';
+    pairRemote();
+    var computer = stored('computer');
+    form.computer.value = computer === 'pc' || computer === 'mac' ? computer : (/Mac/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'pc');
+    form.local.addEventListener('change', function () { pairRemote(); renderBoard(); });
+    form.remote.addEventListener('change', renderBoard);
+    form.computer.addEventListener('change', function () { store('computer', form.computer.value); renderBoard(); });
     form.text.addEventListener('input', function () { selected = Math.max(0, Array.from(form.text.value).length - 1); renderSteps(); });
     renderBoard();
 }());

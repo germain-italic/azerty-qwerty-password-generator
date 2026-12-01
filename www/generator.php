@@ -1,6 +1,8 @@
 <?php
 
 const PASSWORD_LENGTHS = array(1, 2, 8, 12, 16, 32, 64, 128);
+// signs: none, common to AZERTY and QWERTY (numeric keypad), or every ASCII sign
+const PASSWORD_SIGNS = array('none' => '', 'common' => '/*-+', 'all' => '!"#$%&\'()*+,-./:;<=>?@[\\]^_`{|}~');
 
 /**
  * Random password from the given character sets, drawn with a CSPRNG (random_int).
@@ -29,15 +31,18 @@ function random_password($length, array $sets)
     return implode('', $chars);
 }
 
-// request on submission: length limited to the listed values
+// request on submission: length and signs limited to the listed values
 $pass = '';
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+$specials = isset($_POST['specials']) && is_string($_POST['specials']) ? $_POST['specials'] : 'none';
+$specials = $specials === '1' ? 'common' : $specials; // former checkbox
+$specials = array_key_exists($specials, PASSWORD_SIGNS) ? $specials : 'none';
+if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
     $length = isset($_POST['length']) && is_string($_POST['length']) ? (int) $_POST['length'] : 0;
     if (in_array($length, PASSWORD_LENGTHS, true)) {
         $pass = random_password($length, array(
             !empty($_POST['letters'])  ? 'ertuiopsdfghjklxcvbnERTUIOPSDFGHJKLXCVBN' : '',
             !empty($_POST['numbers'])  ? '0123456789' : '',
-            !empty($_POST['specials']) ? '/*-+' : '',
+            PASSWORD_SIGNS[$specials],
         ));
     }
 }

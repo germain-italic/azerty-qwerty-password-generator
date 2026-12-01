@@ -1,7 +1,13 @@
 <?php
 
-// detect localization and load translations file
-$lang = isset($_GET['lang']) && $_GET['lang'] == 'FR' ? 'FR' : 'EN';
+// localization: ?lang=FR|EN, otherwise the browser's first language (French or English)
+if (isset($_GET['lang'])) {
+    $lang = $_GET['lang'] === 'FR' ? 'FR' : 'EN';
+} else {
+    $accept = isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) ? $_SERVER['HTTP_ACCEPT_LANGUAGE'] : '';
+    $lang = preg_match('/^\s*fr\b/i', $accept) ? 'FR' : 'EN';
+    header('Vary: Accept-Language');
+}
 include('locale.php');
 
 // password generator
@@ -54,7 +60,7 @@ header('Cache-Control: no-store'); // the page contains a password
             <p class="lead"><?php echo $locale[$lang]['lead'] ?></p>
 
 
-            <form action="/<?php echo isset($_GET['lang']) && $_GET['lang'] ? '?lang='.$lang : '' ?>" method="POST" class="form-inline">
+            <form action="/?lang=<?php echo $lang ?>" method="POST" class="form-inline">
 
                 <div class="d-flex justify-content-center mb-3 align-items-center full-width">
                     <div class="p-2 col-auto">
@@ -116,23 +122,13 @@ header('Cache-Control: no-store'); // the page contains a password
                         </div>
                     </div>
 
-                    <div class="p-2 col-auto">
-                        <div class="form-check">
-                            <?php
-                            if ($_POST) {
-                                if (isset($_POST['specials'])) {
-                                    $checked = 'checked';
-                                } else {
-                                    $checked = '';
-                                }
-                            } else {
-                                $checked = '';
-                            }
-                            ?>
-                            <input class="form-check-input" type="checkbox" id="specials" name="specials" value="1"
-                                <?php echo $checked ?>>
-                            <label class="form-check-label" for="specials"><?php echo $locale[$lang]['specials'] ?></label>
-                        </div>
+                    <div class="p-2 col-auto d-flex align-items-center">
+                        <label class="form-check-label mr-2" for="specials"><?php echo $locale[$lang]['specials'] ?></label>
+                        <select class="form-control" id="specials" name="specials">
+                            <?php foreach (array('none', 'common', 'all') as $value) : ?>
+                            <option value="<?php echo $value ?>" <?php echo $value === $specials ? 'selected="selected"' : '' ?>><?php echo $locale[$lang]['specials-' . $value] ?></option>
+                            <?php endforeach ?>
+                        </select>
                     </div>
 
                     <div class="p-2 col-auto">
