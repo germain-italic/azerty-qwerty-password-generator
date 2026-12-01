@@ -305,7 +305,9 @@
     form.local.value = document.documentElement.lang === 'fr' ? 'fr' : 'us';
     pairRemote();
     var computer = stored('computer');
-    form.computer.value = computer === 'pc' || computer === 'mac' ? computer : (/Mac/i.test(navigator.platform || navigator.userAgent) ? 'mac' : 'pc');
+    // system of the visitor (Client Hints when available, older properties otherwise); a saved choice wins
+    var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent;
+    form.computer.value = computer === 'pc' || computer === 'mac' ? computer : (/mac/i.test(platform) ? 'mac' : 'pc');
     form.local.addEventListener('change', function () { pairRemote(); renderBoard(); });
     form.remote.addEventListener('change', renderBoard);
     form.computer.addEventListener('change', function () { store('computer', form.computer.value); renderBoard(); });
