@@ -14,6 +14,11 @@ include('locale.php');
 include('generator.php');
 header('Cache-Control: no-store'); // the page contains a password
 
+// URLs for canonical, hreflang and social cards: "/" adapts to the browser, "/?lang=FR|EN" are fixed
+$host = preg_replace('/[^a-z0-9.:-]/i', '', isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '');
+$base = 'https://' . $host . '/';
+$canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
+
 ?>
 <!doctype html>
 <html lang="<?php echo $locale[$lang]['lang'] ?>">
@@ -21,9 +26,35 @@ header('Cache-Control: no-store'); // the page contains a password
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Generate passwords that work both on AZERTY and QWERTY keyboards.">
-
     <title><?php echo $locale[$lang]['title'] ?></title>
+    <meta name="description" content="<?php echo htmlspecialchars($locale[$lang]['description'], ENT_QUOTES) ?>">
+    <link rel="canonical" href="<?php echo $canonical ?>">
+    <link rel="alternate" hreflang="fr" href="<?php echo $base ?>?lang=FR">
+    <link rel="alternate" hreflang="en" href="<?php echo $base ?>?lang=EN">
+    <link rel="alternate" hreflang="x-default" href="<?php echo $base ?>">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="<?php echo $canonical ?>">
+    <meta property="og:title" content="<?php echo htmlspecialchars($locale[$lang]['title'], ENT_QUOTES) ?>">
+    <meta property="og:description" content="<?php echo htmlspecialchars($locale[$lang]['description'], ENT_QUOTES) ?>">
+    <meta property="og:image" content="<?php echo $base ?>android-chrome-384x384.png">
+    <meta property="og:locale" content="<?php echo $locale[$lang]['og-locale'] ?>">
+    <meta name="twitter:card" content="summary">
+
+    <script type="application/ld+json"><?php echo json_encode(array(
+        '@context' => 'https://schema.org',
+        '@type' => 'WebApplication',
+        'name' => $locale[$lang]['title'],
+        'description' => $locale[$lang]['description'],
+        'url' => $canonical,
+        'inLanguage' => $locale[$lang]['lang'],
+        'applicationCategory' => 'SecurityApplication',
+        'operatingSystem' => 'Any',
+        'isAccessibleForFree' => true,
+        'offers' => array('@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'EUR'),
+        'author' => array('@type' => 'Person', 'name' => 'Germain-Italic', 'url' => 'https://github.com/germain-italic'),
+        'codeRepository' => 'https://github.com/germain-italic/azerty-qwerty-password-generator',
+    ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
         integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
@@ -38,7 +69,7 @@ header('Cache-Control: no-store'); // the page contains a password
     <link rel="manifest" href="/site.webmanifest">
     <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
     <meta name="msapplication-TileColor" content="#da532c">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#333333">
 
     <?php
     // optional analytics snippet, kept out of the repository (see README)
@@ -201,6 +232,12 @@ header('Cache-Control: no-store'); // the page contains a password
                 <hr class="kb-separator">
                 <div id="kb-board" class="kb-board" aria-hidden="true"></div>
                 <p class="kb-legend"><?php echo $locale[$lang]['kb-legend'] ?><br><?php echo $locale[$lang]['kb-note'] ?></p>
+            </section>
+
+            <section class="about text-left" aria-labelledby="about-title">
+                <h2 class="h5" id="about-title"><?php echo $locale[$lang]['about-title'] ?></h2>
+                <p><?php echo $locale[$lang]['about-1'] ?></p>
+                <p><?php echo $locale[$lang]['about-2'] ?></p>
             </section>
 
         </main>

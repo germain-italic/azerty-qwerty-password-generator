@@ -329,3 +329,12 @@ body {
   margin: 1.25rem 0 1rem;
   border-top: 1px solid rgba(255, 255, 255, .15);
 }
+
+/* explanatory text (SEO, accessibility) */
+.about {
+  max-width: calc(clamp(1.1rem, 4.6vw, 2.5rem) * 20 + 4rem);
+  margin: 2rem auto 1rem;
+  padding: 0 .25rem;
+  font-size: .9rem;
+  color: rgba(255, 255, 255, .75);
+}
