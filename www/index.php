@@ -189,14 +189,15 @@ header('Cache-Control: no-store'); // the page contains a password
             <section class="step kb text-left" aria-labelledby="step3-title">
                 <h2 class="step-title" id="step3-title"><span class="step-num">3</span><?php echo $locale[$lang]['step3'] ?></h2>
                 <p id="kb-empty" class="kb-hint" hidden><?php echo $locale[$lang]['kb-empty'] ?></p>
-                <div class="kb-nav">
-                    <p class="kb-hint"><?php echo $locale[$lang]['kb-hint'] ?></p>
-                    <div class="btn-group btn-group-sm">
-                        <button type="button" id="kb-prev" class="btn btn-outline-light">← <?php echo $locale[$lang]['kb-prev'] ?></button>
-                        <button type="button" id="kb-next" class="btn btn-outline-light"><?php echo $locale[$lang]['kb-next'] ?> →</button>
+                <p class="kb-hint"><?php echo $locale[$lang]['kb-hint'] ?></p>
+                <div class="kb-carousel">
+                    <button type="button" id="kb-prev" class="kb-chevron" aria-label="<?php echo $locale[$lang]['kb-prev'] ?>" title="<?php echo $locale[$lang]['kb-prev'] ?>">‹</button>
+                    <div class="kb-viewport">
+                        <ol id="kb-steps" class="kb-steps" aria-live="polite"></ol>
                     </div>
+                    <button type="button" id="kb-next" class="kb-chevron" aria-label="<?php echo $locale[$lang]['kb-next'] ?>" title="<?php echo $locale[$lang]['kb-next'] ?>">›</button>
                 </div>
-                <ol id="kb-steps" class="kb-steps" aria-live="polite"></ol>
+                <p id="kb-position" class="kb-position"></p>
                 <div id="kb-board" class="kb-board" aria-hidden="true"></div>
                 <p class="kb-legend"><?php echo $locale[$lang]['kb-legend'] ?><br><?php echo $locale[$lang]['kb-note'] ?></p>
             </section>
