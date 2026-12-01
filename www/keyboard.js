@@ -54,7 +54,7 @@
         local: document.getElementById('kb-local'),
         computer: document.getElementById('kb-computer'),
         remote: document.getElementById('kb-remote'),
-        text: document.getElementById('kb-text')
+        text: document.getElementById('password') // the step 1 password is the text to type
     };
     var board = document.getElementById('kb-board');
     var steps = document.getElementById('kb-steps');
@@ -137,8 +137,9 @@
     }
 
     function renderSteps() {
-        var chars = Array.from(form.text.value).slice(0, 64);
+        var chars = Array.from(form.text.value).slice(0, 128);
         steps.textContent = '';
+        document.getElementById('kb-empty').hidden = chars.length > 0;
         if (selected >= chars.length) {
             selected = -1;
         }
@@ -194,7 +195,7 @@
 
     // step by step: previous / next character, buttons or arrow keys
     function move(delta) {
-        var count = Array.from(form.text.value).slice(0, 64).length;
+        var count = Array.from(form.text.value).slice(0, 128).length;
         selected = Math.min(count - 1, Math.max(0, selected + delta));
         renderSteps();
         var active = steps.querySelector('.kb-char.active');

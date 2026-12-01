@@ -12,7 +12,8 @@ Use it now at [https://azerty-qwerty-password-generator.italic.dev](https://azer
 - Signs: none, common to AZERTY and QWERTY (numeric keypad `/ * - +`) or all ASCII signs
 - Autofocus on the Generate button
 - Copy password to clipboard
-- Password hidden by default, eye button to show it (generator and keyboard helper); in the helper, keys are shown one character at a time on click, or all at once with the eye
+- Password hidden by default, eye button to show it; the password field can also be typed in, and the keyboard helper always follows it: keys are shown one character at a time (click, Previous / Next, arrow keys), or all at once with the eye
+- Keyboard (AZERTY / QWERTY) detected in Chrome and Edge, computer (PC / Mac) detected from the system
 - Autofocus on the Copy button when the password is generated
 - Remote keyboard helper: pick your keyboard (French AZERTY or US QWERTY), PC or Mac, and the remote terminal layout; it shows which keys to press for each character, on a drawn keyboard
 

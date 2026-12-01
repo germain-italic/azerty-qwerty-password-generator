@@ -147,11 +147,10 @@ header('Cache-Control: no-store'); // the page contains a password
                 </div>
             </form>
 
-            <?php if ($_POST) : ?>
                 <div class="d-flex justify-content-center mt-3 full-width">
                     <div class="p-1 col-auto">
                         <div class="input-group">
-                            <input id="password" class="form-control" type="password" autocomplete="off" readonly value="<?php echo htmlspecialchars($pass, ENT_QUOTES) ?>" size="<?php echo max(1, strlen($pass)) ?>">
+                            <input id="password" class="form-control" type="password" autocomplete="off" spellcheck="false" maxlength="128" placeholder="<?php echo $locale[$lang]['pass-placeholder'] ?>" value="<?php echo htmlspecialchars($pass, ENT_QUOTES) ?>" size="<?php echo max(22, strlen($pass)) ?>">
                             <div class="input-group-append">
                             <button type="button" class="btn btn-outline-light reveal" data-reveal="password" aria-pressed="false" aria-label="<?php echo $locale[$lang]['show'] ?>" title="<?php echo $locale[$lang]['show'] ?>" data-show="<?php echo $locale[$lang]['show'] ?>" data-hide="<?php echo $locale[$lang]['hide'] ?>">
                                 <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
@@ -164,9 +163,9 @@ header('Cache-Control: no-store'); // the page contains a password
                         <button onclick="copy()" class="btn mb-2" <?php if ($_POST) : ?>autofocus<?php endif ?>><?php echo $locale[$lang]['copy'] ?></button>
                     </div>
                 </div>
+                <?php if ($pass !== '') : ?>
                 <p class="step-next"><a href="#kb"><?php echo $locale[$lang]['step-next'] ?> ↓</a></p>
-
-            <?php endif ?>
+                <?php endif ?>
             </section>
 
             <section id="kb" class="step kb text-left" data-i18n="<?php echo htmlspecialchars(json_encode($locale[$lang]['kb-js']), ENT_QUOTES) ?>">
@@ -185,19 +184,11 @@ header('Cache-Control: no-store'); // the page contains a password
                         </select>',
                 )) ?></p>
 
-                <label class="kb-text" for="kb-text"><?php echo $locale[$lang]['kb-text'] ?></label>
-                <div class="input-group">
-                    <input id="kb-text" class="form-control" type="password" maxlength="64" autocomplete="off" spellcheck="false"
-                        value="<?php echo htmlspecialchars($pass !== '' ? $pass : 'P@ss-w0rd!', ENT_QUOTES) ?>">
-                    <div class="input-group-append">
-                            <button type="button" class="btn btn-outline-light reveal" data-reveal="kb-text" aria-pressed="false" aria-label="<?php echo $locale[$lang]['show'] ?>" title="<?php echo $locale[$lang]['show'] ?>" data-show="<?php echo $locale[$lang]['show'] ?>" data-hide="<?php echo $locale[$lang]['hide'] ?>">
-                                <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                                <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.9 10.9 0 0 1 12 5c7 0 11 7 11 7a18.6 18.6 0 0 1-3.2 4M6.6 6.6A18.4 18.4 0 0 0 1 12s4 7 11 7a10.6 10.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
-                            </button>
-                            </div>
-                </div>
-                <p class="kb-source"><?php echo $locale[$lang][$pass !== '' ? 'kb-from-pass' : 'kb-from-demo'] ?></p>
+            </section>
 
+            <section class="step kb text-left" aria-labelledby="step3-title">
+                <h2 class="step-title" id="step3-title"><span class="step-num">3</span><?php echo $locale[$lang]['step3'] ?></h2>
+                <p id="kb-empty" class="kb-hint" hidden><?php echo $locale[$lang]['kb-empty'] ?></p>
                 <div class="kb-nav">
                     <p class="kb-hint"><?php echo $locale[$lang]['kb-hint'] ?></p>
                     <div class="btn-group btn-group-sm">
