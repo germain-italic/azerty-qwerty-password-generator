@@ -27,6 +27,7 @@ Use it now at [https://azerty-qwerty-password-generator.italic.dev](https://azer
 
 - [Download](https://github.com/germain-italic/azerty-qwerty-password-generator/archive/refs/heads/master.zip) or clone ;
 - Make the `www/` folder available publicly in your web server
+- Optional analytics: put your tracking snippet (HTML) in `tracking.html` next to `www/`, not in it; it is printed in the page `<head>` and ignored by Git
 
 
 ## Todo
