@@ -6,10 +6,10 @@ Use it now at [https://azerty-qwerty-password-generator.italic.dev](https://azer
 
 ## Features
 
-- Available in French and English, easily localizable
+- Available in French and English (browser language detected), easily localizable
 - Select password length from 8 to 128 characters
 - Letters-only or numeric or combined
-- Optional math signs (from numeric keypad)
+- Signs: none, common to AZERTY and QWERTY (numeric keypad `/ * - +`) or all ASCII signs
 - Autofocus on the Generate button
 - Copy password to clipboard
 - Autofocus on the Copy button when the password is generated
