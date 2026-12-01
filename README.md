@@ -13,7 +13,7 @@ Use it now at [https://azerty-qwerty-password-generator.italic.dev](https://azer
 - Autofocus on the Generate button
 - Copy password to clipboard
 - Autofocus on the Copy button when the password is generated
-- Remote keyboard helper: pick your keyboard (French for now), PC or Mac, and the remote terminal layout (US QWERTY or French AZERTY); it shows which keys to press for each character, on a drawn keyboard
+- Remote keyboard helper: pick your keyboard (French AZERTY or US QWERTY), PC or Mac, and the remote terminal layout; it shows which keys to press for each character, on a drawn keyboard
 
 
 ## Requirements
