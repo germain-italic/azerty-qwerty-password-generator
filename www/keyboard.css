@@ -270,16 +270,6 @@ body {
   vertical-align: baseline;
 }
 
-.kb-source {
-  margin-top: .35rem;
-  font-size: .8rem;
-  color: rgba(255, 255, 255, .6);
-}
-
-.kb > .input-group {
-  flex-wrap: nowrap;
-}
-
 @media (max-width: 36em) {
   .step {
     padding: 1rem .75rem;
