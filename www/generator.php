@@ -33,7 +33,7 @@ function random_password($length, array $sets)
 
 // request on submission: length and signs limited to the listed values
 $pass = '';
-$specials = isset($_POST['specials']) && is_string($_POST['specials']) ? $_POST['specials'] : 'none';
+$specials = isset($_POST['specials']) && is_string($_POST['specials']) ? $_POST['specials'] : ($_POST ? 'none' : 'common');
 $specials = $specials === '1' ? 'common' : $specials; // former checkbox
 $specials = array_key_exists($specials, PASSWORD_SIGNS) ? $specials : 'none';
 if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] === 'POST') {
