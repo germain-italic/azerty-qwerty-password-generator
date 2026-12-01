@@ -6,6 +6,7 @@ include('locale.php');
 
 // password generator
 include('generator.php');
+header('Cache-Control: no-store'); // the page contains a password
 
 ?>
 <!doctype html>
@@ -62,9 +63,8 @@ include('generator.php');
                     <div class="p-2 col-auto">
                         <select class="form-control" id="length" name="length">
                             <?php
-                            $lengths = array(1, 2, 8, 12, 16, 32, 64, 128);
-                            $default = isset($_POST['length'])  && $_POST['length']  ? $_POST['length'] : 16;
-                            foreach($lengths as $length) :
+                            $default = isset($_POST['length']) ? (int) $_POST['length'] : 16;
+                            foreach(PASSWORD_LENGTHS as $length) :
                                 ?>
                             <option value="<?php echo $length ?>"
                                 <?php echo $length == $default ? 'selected="selected"' : '' ?>><?php echo $length ?>
@@ -143,7 +143,7 @@ include('generator.php');
             <?php if ($_POST) : ?>
                 <div class="d-flex justify-content-center mt-3 full-width">
                     <div class="p-1 col-auto">
-                        <input id="password" class="form-control" type="text" value="<?php echo $pass ?>" size="<?php echo strlen($pass) ?>">
+                        <input id="password" class="form-control" type="text" value="<?php echo htmlspecialchars($pass, ENT_QUOTES) ?>" size="<?php echo max(1, strlen($pass)) ?>">
                     </div>
                     <div class="p-1 col-auto">
                         <button onclick="copy()" class="btn mb-2" <?php if ($_POST) : ?>autofocus<?php endif ?>><?php echo $locale[$lang]['copy'] ?></button>

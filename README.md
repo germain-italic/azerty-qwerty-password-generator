@@ -1,7 +1,7 @@
 # AZERTY QWERTY password generator
 
 Generate passwords that work both on AZERTY and QWERTY keyboards.
-Use it now at [https://azerty-qwerty-password-generator.germain.lol](https://azerty-qwerty-password-generator.germain.lol) or install on your server.
+Use it now at [https://azerty-qwerty-password-generator.italic.dev](https://azerty-qwerty-password-generator.italic.dev) or install on your server.
 
 
 ## Features
@@ -18,7 +18,7 @@ Use it now at [https://azerty-qwerty-password-generator.germain.lol](https://aze
 ## Requirements
 
 - Web server
-- PHP v. 4 - 8
+- PHP 7 or later (uses `random_int`)
 
 
 ## Installation
