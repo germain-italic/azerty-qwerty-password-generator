@@ -58,37 +58,55 @@ body {
   margin-bottom: 0;
 }
 
-.nav-masthead .nav-link {
-  padding: .25rem 0;
-  font-weight: 700;
-  color: rgba(255, 255, 255, .5);
-  background-color: transparent;
-  border-bottom: .25rem solid transparent;
+.masthead .inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
 }
 
-.nav-masthead .nav-link:hover,
-.nav-masthead .nav-link:focus {
-  border-bottom-color: rgba(255, 255, 255, .25);
+/* language menu: plain links (crawlable), opened with <details> */
+.lang-menu { position: relative; }
+.lang-menu summary {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .3rem .7rem;
+  border: 1px solid rgba(255, 255, 255, .3);
+  border-radius: 2rem;
+  font-weight: 600;
+  font-size: .9rem;
+  cursor: pointer;
+  list-style: none;
 }
-
-.nav-masthead .nav-link + .nav-link {
-  margin-left: 1rem;
+.lang-menu summary::-webkit-details-marker { display: none; }
+.lang-menu summary::after { content: '▾'; font-size: .75rem; opacity: .7; }
+.lang-menu summary:hover,
+.lang-menu summary:focus-visible { border-color: #ffd54f; }
+.lang-menu svg { fill: none; stroke: currentColor; stroke-width: 1.6; }
+.lang-menu ul {
+  position: absolute;
+  right: 0;
+  z-index: 10;
+  min-width: 11rem;
+  margin: .4rem 0 0;
+  padding: .3rem;
+  list-style: none;
+  text-align: left;
+  background: #2b2b2b;
+  border: 1px solid rgba(255, 255, 255, .2);
+  border-radius: .5rem;
+  box-shadow: 0 .5rem 1.5rem rgba(0, 0, 0, .5);
 }
-
-.nav-masthead .active {
+.lang-menu li a {
+  display: block;
+  padding: .4rem .7rem;
+  border-radius: .3rem;
   color: #fff;
-  border-bottom-color: #fff;
 }
-
-@media (min-width: 48em) {
-  .masthead-brand {
-    float: left;
-  }
-  .nav-masthead {
-    float: right;
-  }
-}
-
+.lang-menu li a:hover,
+.lang-menu li a:focus { background: rgba(255, 255, 255, .1); text-decoration: none; }
+.lang-menu li a[aria-current] { color: #ffd54f; font-weight: 700; }
 
 /*
  * Cover
@@ -225,7 +243,6 @@ body {
 .reveal-password { margin-top: .5rem; }
 
 @media (max-width: 36em) {
-  .masthead-brand { display: block; margin-bottom: .5rem; text-align: center; }
   .mode-switch { flex-direction: row; }
   .generator-controls { align-items: flex-start; }
 }

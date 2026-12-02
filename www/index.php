@@ -1,14 +1,26 @@
 <?php
 
-// localization: ?lang=FR|EN, otherwise the browser's first language (French or English)
+include('locale.php');
+
+// Old address /?lang=FR|EN: permanent redirect to the language folder
 if (isset($_GET['lang'])) {
-    $lang = $_GET['lang'] === 'FR' ? 'FR' : 'EN';
-} else {
-    $accept = isset($_SERVER['HTTP_ACCEPT_LANGUAGE']) ? $_SERVER['HTTP_ACCEPT_LANGUAGE'] : '';
-    $lang = preg_match('/^\s*fr\b/i', $accept) ? 'FR' : 'EN';
+    $legacy = strtolower(substr((string) $_GET['lang'], 0, 2));
+    header('Location: /' . (isset($languages[$legacy]) ? $legacy . '/' : ''), true, 301);
+    exit;
+}
+
+// Language: /xx/ folder (rewritten to ?hl=xx), otherwise the browser's language on "/"
+$hl = isset($_GET['hl']) ? (string) $_GET['hl'] : '';
+if ($hl !== '' && !isset($languages[$hl])) {
+    http_response_code(404);
+    $hl = '';
+}
+$isRoot = $hl === '';
+$lang = $isRoot ? browserLanguage($languages) : $hl;
+if ($isRoot) {
     header('Vary: Accept-Language');
 }
-include('locale.php');
+$locale = array($lang => localeStrings($lang));
 $keyboardLayouts = json_decode((string) @file_get_contents(__DIR__ . '/keyboard-layouts.json'), true);
 if (!is_array($keyboardLayouts)) {
     http_response_code(500);
@@ -22,7 +34,11 @@ function keyboardOptions($layouts, $lang, $selected) {
             if ($layout['platform'] !== $platform) {
                 continue;
             }
-            $label = $layout['label'][$lang] . ' · ' . $name . ' · ' . $layout['geometry'];
+            $family = preg_replace('/-(pc|mac)$/', '', $id);
+            $local = $GLOBALS['locale'][$lang]['layouts'];
+            $label = isset($local[$family]) ? $local[$family]
+                : (isset($layout['label'][strtoupper($lang)]) ? $layout['label'][strtoupper($lang)] : $layout['label']['EN']);
+            $label .= ' · ' . $name . ' · ' . $layout['geometry'];
             echo '<option value="' . htmlspecialchars($id, ENT_QUOTES) . '"'
                 . ($selected === $id ? ' selected' : '') . '>'
                 . htmlspecialchars($label, ENT_QUOTES) . '</option>';
@@ -34,41 +50,40 @@ function keyboardOptions($layouts, $lang, $selected) {
 // Passwords are generated in the browser and are never sent to this server.
 header('Cache-Control: no-store');
 
-// URLs for canonical, hreflang and social cards: "/" adapts to the browser, "/?lang=FR|EN" are fixed
+// URLs for canonical, hreflang and social cards: "/" adapts to the browser, "/xx/" are fixed
 $host = preg_replace('/[^a-z0-9.:-]/i', '', isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '');
 $base = 'https://' . $host . '/';
-$canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
+$canonical = $isRoot ? $base : $base . $lang . '/';
+$ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' : 'og-en.png';
 
 ?>
 <!doctype html>
-<html lang="<?php echo $locale[$lang]['lang'] ?>">
+<html lang="<?php echo $lang ?>">
 
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <?php if ($isRoot) : ?>
     <script>
+        // "/" only: go to the language chosen earlier in the language menu
         (function () {
             try {
-                var requested = new URLSearchParams(location.search).get('lang');
-                if (requested === 'FR' || requested === 'EN') {
-                    localStorage.setItem('typemundo-language', requested);
-                    return;
-                }
                 var saved = localStorage.getItem('typemundo-language');
-                var current = document.documentElement.lang === 'fr' ? 'FR' : 'EN';
-                if ((saved === 'FR' || saved === 'EN') && saved !== current) {
-                    location.replace(location.pathname + '?lang=' + saved);
+                if (saved && saved !== document.documentElement.lang && <?php echo json_encode(array_keys($languages)) ?>.indexOf(saved) !== -1) {
+                    location.replace('/' + saved + '/');
                 }
             } catch (error) {
-                // Language selection continues to work through the visible FR / EN links.
+                // the language menu still works without storage
             }
         }());
     </script>
+    <?php endif ?>
     <title><?php echo $locale[$lang]['title'] ?></title>
     <meta name="description" content="<?php echo htmlspecialchars($locale[$lang]['description'], ENT_QUOTES) ?>">
     <link rel="canonical" href="<?php echo $canonical ?>">
-    <link rel="alternate" hreflang="fr" href="<?php echo $base ?>?lang=FR">
-    <link rel="alternate" hreflang="en" href="<?php echo $base ?>?lang=EN">
+    <?php foreach ($languages as $code => $language) : ?>
+    <link rel="alternate" hreflang="<?php echo $code ?>" href="<?php echo $base . $code ?>/">
+    <?php endforeach ?>
     <link rel="alternate" hreflang="x-default" href="<?php echo $base ?>">
 
     <meta property="og:type" content="website">
@@ -76,10 +91,13 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
     <meta property="og:title" content="<?php echo htmlspecialchars($locale[$lang]['title'], ENT_QUOTES) ?>">
     <meta property="og:description" content="<?php echo htmlspecialchars($locale[$lang]['description'], ENT_QUOTES) ?>">
     <meta property="og:site_name" content="TypeMundo">
-    <meta property="og:image" content="<?php echo $base ?>og-<?php echo $locale[$lang]['lang'] ?>.png">
+    <meta property="og:image" content="<?php echo $base ?><?php echo $ogImage ?>">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:locale" content="<?php echo $locale[$lang]['og-locale'] ?>">
+    <meta property="og:locale" content="<?php echo $languages[$lang]['og'] ?>">
+    <?php foreach ($languages as $code => $language) : if ($code !== $lang) : ?>
+    <meta property="og:locale:alternate" content="<?php echo $language['og'] ?>">
+    <?php endif; endforeach ?>
     <meta name="twitter:card" content="summary_large_image">
 
     <script type="application/ld+json"><?php echo json_encode(array(
@@ -89,7 +107,7 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
         'alternateName' => $locale[$lang]['cover-heading'],
         'description' => $locale[$lang]['description'],
         'url' => $canonical,
-        'inLanguage' => $locale[$lang]['lang'],
+        'inLanguage' => $lang,
         'applicationCategory' => 'UtilitiesApplication',
         'operatingSystem' => 'Any',
         'isAccessibleForFree' => true,
@@ -99,7 +117,7 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
     <script type="application/ld+json"><?php echo json_encode(array(
         '@context' => 'https://schema.org',
         '@type' => 'FAQPage',
-        'inLanguage' => $locale[$lang]['lang'],
+        'inLanguage' => $lang,
         'mainEntity' => array_map(function ($qa) {
             return array('@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => array('@type' => 'Answer', 'text' => $qa[1]));
         }, $locale[$lang]['faq']),
@@ -108,8 +126,8 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
         integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
 
-    <link href="cover.css" rel="stylesheet">
-    <link href="keyboard.css" rel="stylesheet">
+    <link href="/cover.css" rel="stylesheet">
+    <link href="/keyboard.css" rel="stylesheet">
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -132,9 +150,15 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
         <header class="masthead mb-auto">
             <div class="inner">
                 <a class="masthead-brand" href="/" aria-label="TypeMundo">TypeMundo</a>
-                <nav class="nav nav-masthead justify-content-center">
-                    <a class="nav-link <?php echo $lang == 'FR' ? 'active' : '' ?>" href="/?lang=FR">FR</a>
-                    <a class="nav-link <?php echo $lang == 'EN' ? 'active' : '' ?>" href="/?lang=EN">EN</a>
+                <nav class="lang-menu" aria-label="<?php echo $locale[$lang]['lang-label'] ?>">
+                    <details>
+                        <summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg><span><?php echo $languages[$lang]['name'] ?></span></summary>
+                        <ul>
+                            <?php foreach ($languages as $code => $language) : ?>
+                            <li><a href="/<?php echo $code ?>/" hreflang="<?php echo $code ?>" lang="<?php echo $code ?>" data-lang="<?php echo $code ?>"<?php echo $code === $lang ? ' aria-current="page"' : '' ?>><?php echo $language['name'] ?></a></li>
+                            <?php endforeach ?>
+                        </ul>
+                    </details>
                 </nav>
             </div>
         </header>
@@ -174,14 +198,14 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
                         <div class="pair-source">
                             <label for="kb-local"><?php echo $locale[$lang]['source-short'] ?></label>
                             <select id="kb-local" class="form-control" aria-label="<?php echo $locale[$lang]['kb-local'] ?>">
-                                <?php keyboardOptions($keyboardLayouts, $lang, $lang === 'FR' ? 'fr-pc' : 'us-pc'); ?>
+                                <?php keyboardOptions($keyboardLayouts, $lang, $languages[$lang]['local']); ?>
                             </select>
                         </div>
                         <span class="pair-arrow" aria-hidden="true">→</span>
                         <div class="pair-target">
                             <label for="kb-remote"><?php echo $locale[$lang]['target-short'] ?></label>
                             <select id="kb-remote" class="form-control" aria-label="<?php echo $locale[$lang]['kb-remote'] ?>">
-                                <?php keyboardOptions($keyboardLayouts, $lang, $lang === 'FR' ? 'us-pc' : 'fr-pc'); ?>
+                                <?php keyboardOptions($keyboardLayouts, $lang, $languages[$lang]['remote']); ?>
                             </select>
                         </div>
                     </div>
@@ -287,8 +311,16 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
         'keyGuideGenerate' => $locale[$lang]['key-guide-generate'],
     ), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?></script>
     <script type="application/json" id="keyboard-layouts"><?php echo json_encode($keyboardLayouts, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
-    <script src="keyboard.js"></script>
-    <script src="app.js"></script>
+    <script>
+        // a language picked in the menu becomes the default for "/"
+        document.querySelectorAll('.lang-menu a').forEach(function (link) {
+            link.addEventListener('click', function () {
+                try { localStorage.setItem('typemundo-language', link.dataset.lang); } catch (error) { /* storage disabled */ }
+            });
+        });
+    </script>
+    <script src="/keyboard.js"></script>
+    <script src="/app.js"></script>
 </body>
 
 </html>

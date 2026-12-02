@@ -1,3 +1,6 @@
 RewriteEngine On
 RewriteRule ^robots\.txt$ robots.php [L]
 RewriteRule ^sitemap\.xml$ sitemap.php [L]
+# one folder per language: /fr/, /de/… (without the slash: permanent redirect)
+RewriteRule ^([a-z]{2})$ /$1/ [R=301,L]
+RewriteRule ^([a-z]{2})/$ index.php?hl=$1 [QSA,L]
