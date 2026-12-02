@@ -14,6 +14,12 @@ $languages = array(
     'ja' => array('name' => '日本語', 'og' => 'ja_JP', 'local' => 'jp-pc', 'remote' => 'us-pc'),
 );
 
+// Public address of the site, never taken from the Host header (cache poisoning); forks set TYPEMUNDO_HOST
+function siteBase() {
+    $host = getenv('TYPEMUNDO_HOST');
+    return 'https://' . (is_string($host) && preg_match('/^[a-z0-9.-]+$/i', $host) ? $host : 'www.typemundo.com') . '/';
+}
+
 // Strings of a language, completed with English for any missing key.
 function localeStrings($lang) {
     $strings = require __DIR__ . '/locales/en.php';
@@ -32,7 +38,7 @@ function browserLanguage($languages) {
     foreach ($matches as $match) {
         $code = strtolower($match[1]);
         $quality = isset($match[2]) && $match[2] !== '' ? (float) $match[2] : 1.0;
-        if (isset($languages[$code]) && $quality > $bestQuality) {
+        if (isset($languages[$code]) && $quality > 0 && $quality > $bestQuality) {
             $best = $code;
             $bestQuality = $quality;
         }

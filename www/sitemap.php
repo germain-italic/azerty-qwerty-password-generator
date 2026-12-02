@@ -2,9 +2,11 @@
 // sitemap.xml (served through .htaccess): one URL per language folder, with hreflang alternates
 include __DIR__ . '/locale.php';
 header('Content-Type: application/xml; charset=utf-8');
-$host = preg_replace('/[^a-z0-9.:-]/i', '', isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '');
-$base = 'https://' . $host . '/';
-$modified = date('Y-m-d', max(filemtime(__DIR__ . '/index.php'), filemtime(__DIR__ . '/locales')));
+$base = siteBase();
+$modified = date('Y-m-d', max(array_map('filemtime', array_merge(
+    array(__DIR__ . '/index.php', __DIR__ . '/app.js', __DIR__ . '/keyboard-layouts.json'),
+    glob(__DIR__ . '/locales/*.php')
+))));
 $alternates = '';
 foreach ($languages as $code => $language) {
     $alternates .= '    <xhtml:link rel="alternate" hreflang="' . $code . '" href="' . htmlspecialchars($base . $code . '/') . "\"/>\n";

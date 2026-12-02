@@ -283,14 +283,8 @@
         select.addEventListener('change', function () {
             if (!detecting) keyboardChoiceChanged = true;
             updateConversion();
-            if (mode === 'generate') {
-                generatePassword();
-            } else if (document.getElementById('compatible-only').checked &&
-                Array.from(passwordField.value).some(function (character) {
-                    return !compatibleAlphabet().includes(character);
-                })) {
-                passwordField.value = '';
-            }
+            // a typed password is kept in convert mode; generate mode draws a new one for the new pair
+            if (mode === 'generate') generatePassword();
             savePreferences();
         });
     });
