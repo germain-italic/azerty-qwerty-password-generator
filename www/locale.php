@@ -4,6 +4,14 @@
 $languages = array(
     'en' => array('name' => 'English', 'og' => 'en_US', 'local' => 'us-pc', 'remote' => 'fr-pc'),
     'fr' => array('name' => 'Français', 'og' => 'fr_FR', 'local' => 'fr-pc', 'remote' => 'us-pc'),
+    'de' => array('name' => 'Deutsch', 'og' => 'de_DE', 'local' => 'de-pc', 'remote' => 'us-pc'),
+    'es' => array('name' => 'Español', 'og' => 'es_ES', 'local' => 'es-pc', 'remote' => 'us-pc'),
+    'it' => array('name' => 'Italiano', 'og' => 'it_IT', 'local' => 'it-pc', 'remote' => 'us-pc'),
+    'cs' => array('name' => 'Čeština', 'og' => 'cs_CZ', 'local' => 'cs-pc', 'remote' => 'us-pc'),
+    'fi' => array('name' => 'Suomi', 'og' => 'fi_FI', 'local' => 'fi-pc', 'remote' => 'us-pc'),
+    'ru' => array('name' => 'Русский', 'og' => 'ru_RU', 'local' => 'ru-pc', 'remote' => 'us-pc'),
+    'uk' => array('name' => 'Українська', 'og' => 'uk_UA', 'local' => 'ua-pc', 'remote' => 'us-pc'),
+    'ja' => array('name' => '日本語', 'og' => 'ja_JP', 'local' => 'jp-pc', 'remote' => 'us-pc'),
 );
 
 // Strings of a language, completed with English for any missing key.

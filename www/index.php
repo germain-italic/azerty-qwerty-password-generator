@@ -222,6 +222,7 @@ $ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' :
                             <label class="form-check"><input type="checkbox" id="include-numbers" checked> <?php echo $locale[$lang]['numbers'] ?></label>
                             <label class="form-check"><input type="checkbox" id="include-signs" checked> <?php echo $locale[$lang]['specials'] ?></label>
                             <label class="form-check"><input type="checkbox" id="compatible-only" checked> <?php echo $locale[$lang]['compatible-only'] ?></label>
+                            <label class="form-check"><input type="checkbox" id="no-keypad"> <?php echo $locale[$lang]['no-keypad'] ?></label>
                         </div>
                         <p class="small-note"><span id="alphabet-info" aria-live="polite"></span><br><code id="alphabet-characters"></code></p>
                     </div>
@@ -298,6 +299,7 @@ $ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' :
     <script type="application/json" id="app-config"><?php echo json_encode(array(
         'alphabet' => $locale[$lang]['alphabet-info'],
         'alphabetAll' => $locale[$lang]['alphabet-all'],
+        'colon' => $locale[$lang]['colon'],
         'missing' => $locale[$lang]['conversion-missing'],
         'copyDone' => $locale[$lang]['copy-done'],
         'copyError' => $locale[$lang]['copy-error'],
