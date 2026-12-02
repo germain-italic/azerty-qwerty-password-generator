@@ -136,7 +136,6 @@ $ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' :
     <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
     <link rel="mask-icon" href="/favicon.svg" color="#ffd54f">
-    <meta name="msapplication-TileColor" content="#ffd54f">
     <meta name="theme-color" content="#333333">
 
     <?php
