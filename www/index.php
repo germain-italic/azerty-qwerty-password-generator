@@ -52,6 +52,12 @@ function keyboardOptions($layouts, $lang, $selected) {
 
 // Passwords are generated in the browser and are never sent to this server.
 header('Cache-Control: no-store');
+// No framing (clickjacking), no MIME sniffing, no full URL in referrers, no plugins or <base> tricks
+header("Content-Security-Policy: frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'");
+header('X-Frame-Options: DENY');
+header('X-Content-Type-Options: nosniff');
+header('Referrer-Policy: strict-origin-when-cross-origin');
+header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()');
 
 // URLs for canonical, hreflang and social cards: "/" adapts to the browser, "/xx/" are fixed
 $host = preg_replace('/[^a-z0-9.:-]/i', '', isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '');
@@ -127,8 +133,7 @@ $ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' :
         }, array_merge($locale[$lang]['faq'], array(array($locale[$lang]['faq-report'][0], $locale[$lang]['faq-report'][1] . ' ' . $issuesUrl)))),
     ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
-        integrity="sha384-Gn5384xqQ1aoWXA+058RXPxPg6fy4IWvTNh0E263XmFcJlSAwiGgFAW/dAiS6JXm" crossorigin="anonymous">
+    <link rel="stylesheet" href="/vendor/bootstrap-4.0.0.min.css">
 
     <link href="/cover.css" rel="stylesheet">
     <link href="/keyboard.css" rel="stylesheet">
