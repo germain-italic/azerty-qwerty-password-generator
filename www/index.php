@@ -9,8 +9,11 @@ if (isset($_GET['lang'])) {
     exit;
 }
 
-// Language: /xx/ folder (rewritten to ?hl=xx), otherwise the browser's language on "/"
+// Language: /xx/ folder (?hl=xx from .htaccess, or read from the path when no rewriting), otherwise the browser's language on "/"
 $hl = isset($_GET['hl']) ? (string) $_GET['hl'] : '';
+if ($hl === '' && preg_match('#^/([a-z]{2})/$#', (string) parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/', PHP_URL_PATH), $match)) {
+    $hl = $match[1];
+}
 if ($hl !== '' && !isset($languages[$hl])) {
     http_response_code(404);
     $hl = '';
