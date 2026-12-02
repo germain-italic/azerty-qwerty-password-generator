@@ -4,14 +4,14 @@ include('locale.php');
 
 // Old address /?lang=FR|EN: permanent redirect to the language folder
 if (isset($_GET['lang'])) {
-    $legacy = strtolower(substr((string) $_GET['lang'], 0, 2));
+    $legacy = is_string($_GET['lang']) ? strtolower(substr($_GET['lang'], 0, 2)) : '';
     header('Location: /' . (isset($languages[$legacy]) ? $legacy . '/' : ''), true, 301);
     exit;
 }
 
-// Language: /xx/ folder (?hl=xx from .htaccess, or read from the path when no rewriting), otherwise the browser's language on "/"
-$hl = isset($_GET['hl']) ? (string) $_GET['hl'] : '';
-if ($hl === '' && preg_match('#^/([a-z]{2})/$#', (string) parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/', PHP_URL_PATH), $match)) {
+// Language: only from the /xx/ folder of the request path (never from the query), otherwise the browser's language on "/"
+$hl = '';
+if (preg_match('#^/([a-z]{2})/$#', (string) parse_url(isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '/', PHP_URL_PATH), $match)) {
     $hl = $match[1];
 }
 if ($hl !== '' && !isset($languages[$hl])) {
@@ -60,8 +60,7 @@ header('Referrer-Policy: strict-origin-when-cross-origin');
 header('Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()');
 
 // URLs for canonical, hreflang and social cards: "/" adapts to the browser, "/xx/" are fixed
-$host = preg_replace('/[^a-z0-9.:-]/i', '', isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '');
-$base = 'https://' . $host . '/';
+$base = siteBase();
 $canonical = $isRoot ? $base : $base . $lang . '/';
 $issuesUrl = 'https://github.com/germain-italic/azerty-qwerty-password-generator/issues/new';
 $ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' : 'og-en.png';
