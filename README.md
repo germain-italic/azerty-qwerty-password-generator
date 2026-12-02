@@ -19,6 +19,7 @@ Text conversion and password generation run in the browser. Passwords and text a
 
 - Clone this repository.
 - Serve the `www/` folder from a PHP 7+ web server.
+- Apache: `www/.htaccess` maps `/fr/`, `/de/`… to the page. Local server: `php -S 127.0.0.1:8181 -t www tools/dev-router.php`.
 - Optional analytics: place a tracking snippet in `tracking.html` next to `www/`; it is included in the page head and ignored by Git.
 
 ## Notes

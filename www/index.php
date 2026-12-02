@@ -69,7 +69,7 @@ $ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' :
         (function () {
             try {
                 var saved = localStorage.getItem('typemundo-language');
-                if (saved && saved !== document.documentElement.lang && <?php echo json_encode(array_keys($languages)) ?>.indexOf(saved) !== -1) {
+                if (location.pathname === '/' && saved && saved !== document.documentElement.lang && <?php echo json_encode(array_keys($languages)) ?>.indexOf(saved) !== -1) {
                     location.replace('/' + saved + '/');
                 }
             } catch (error) {
