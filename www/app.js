@@ -420,4 +420,29 @@
     keyboards.render();
     setMode(preferences ? preferences.mode : 'convert');
     if (!keyboardChoiceChanged) detectSourceLayout();
+
+    // H1: every 2 s one layout name slides one or two places left or right (FLIP animation)
+    var heroLayouts = document.querySelector('.hero-layouts');
+    if (heroLayouts && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        window.setInterval(function () {
+            if (document.hidden) return;
+            var items = Array.from(heroLayouts.children);
+            var from = Math.floor(Math.random() * items.length);
+            var to = from + (Math.random() < .5 ? -1 : 1) * (1 + Math.floor(Math.random() * 2));
+            to = Math.max(0, Math.min(items.length - 1, to));
+            if (to === from) return;
+            var before = items.map(function (item) { return item.getBoundingClientRect(); });
+            heroLayouts.insertBefore(items[from], to > from ? items[to].nextSibling : items[to]);
+            items.forEach(function (item, index) {
+                var after = item.getBoundingClientRect();
+                var dx = before[index].left - after.left, dy = before[index].top - after.top;
+                if (!dx && !dy) return;
+                item.style.transition = 'none';
+                item.style.transform = 'translate(' + dx + 'px, ' + dy + 'px)';
+                item.getBoundingClientRect();
+                item.style.transition = 'transform .7s cubic-bezier(.2, .8, .2, 1)';
+                item.style.transform = '';
+            });
+        }, 2000);
+    }
 }());

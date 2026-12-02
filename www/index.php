@@ -57,6 +57,7 @@ header('Cache-Control: no-store');
 $host = preg_replace('/[^a-z0-9.:-]/i', '', isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '');
 $base = 'https://' . $host . '/';
 $canonical = $isRoot ? $base : $base . $lang . '/';
+$issuesUrl = 'https://github.com/germain-italic/azerty-qwerty-password-generator/issues/new';
 $ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' : 'og-en.png';
 
 ?>
@@ -123,7 +124,7 @@ $ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' :
         'inLanguage' => $lang,
         'mainEntity' => array_map(function ($qa) {
             return array('@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => array('@type' => 'Answer', 'text' => $qa[1]));
-        }, $locale[$lang]['faq']),
+        }, array_merge($locale[$lang]['faq'], array(array($locale[$lang]['faq-report'][0], $locale[$lang]['faq-report'][1] . ' ' . $issuesUrl)))),
     ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
@@ -151,7 +152,7 @@ $ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' :
     <div class="cover-container d-flex h-100 p-3 mx-auto flex-column">
         <header class="masthead mb-auto">
             <div class="inner">
-                <a class="masthead-brand" href="/<?php echo $lang ?>/" aria-label="TypeMundo">Type<span>Mundo</span></a>
+                <a class="masthead-brand" href="/<?php echo $lang ?>/" aria-label="TypeMundo">Type<span>Mundo</span><i class="brand-caret" aria-hidden="true"></i></a>
                 <nav class="lang-menu" aria-label="<?php echo $locale[$lang]['lang-label'] ?>">
                     <details>
                         <summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg><span><?php echo $languages[$lang]['name'] ?></span></summary>
@@ -167,7 +168,7 @@ $ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' :
 
         <main role="main" class="inner cover">
             <div class="hero">
-                <h1 class="cover-heading"><?php echo $locale[$lang]['hero-title'] ?> <small><?php echo $locale[$lang]['hero-layouts'] ?></small></h1>
+                <h1 class="cover-heading"><?php echo $locale[$lang]['hero-title'] ?> <small class="hero-layouts"><?php foreach (explode(' · ', $locale[$lang]['hero-layouts']) as $name) : ?><span><?php echo $name ?> </span><?php endforeach ?></small></h1>
                 <p class="lead"><?php echo $locale[$lang]['lead'] ?></p>
                 <ul class="hero-keys" aria-hidden="true">
                     <?php foreach ($locale[$lang]['hero-keys'] as $key) : ?>
@@ -296,6 +297,8 @@ $ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' :
                 <h3 class="faq-question"><?php echo $qa[0] ?></h3>
                 <p><?php echo $qa[1] ?></p>
                 <?php endforeach ?>
+                <h3 class="faq-question"><?php echo $locale[$lang]['faq-report'][0] ?></h3>
+                <p><?php echo $locale[$lang]['faq-report'][1] ?> <a class="faq-link" href="<?php echo $issuesUrl ?>" rel="noopener" target="_blank"><?php echo $locale[$lang]['faq-report'][2] ?> ↗</a></p>
             </section>
 
         </main>

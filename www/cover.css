@@ -503,3 +503,27 @@ body { background: #333 radial-gradient(ellipse at 50% 0, #3d3d3d 0, #2a2a2a 70%
   .pw-actions { flex: 1 1 100%; justify-content: flex-end; border-top: 1px solid #333; }
   .pw-input { font-size: 1.05rem; padding: .8rem .7rem; }
 }
+
+/* logo: blinking typing caret */
+.brand-caret {
+  display: inline-block;
+  width: .12em;
+  height: .95em;
+  margin-left: .1em;
+  border-radius: 1px;
+  background: #ffd54f;
+  vertical-align: -.1em;
+  animation: brand-caret 1.1s steps(1) infinite;
+}
+@keyframes brand-caret { 50% { opacity: 0; } }
+
+/* H1 layouts: shuffled by app.js */
+.hero-layouts span { display: inline-block; white-space: nowrap; }
+.hero-layouts span:not(:last-child)::after { content: '·'; margin: 0 .35em 0 .1em; color: rgba(255, 213, 79, .6); }
+
+.faq-link { color: #ffd54f; text-decoration: underline; white-space: nowrap; }
+.faq-link:hover { color: #ffe082; }
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-caret { animation: none; }
+}

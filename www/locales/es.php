@@ -106,6 +106,7 @@ return array(
     'no-ambiguous' => 'Sin caracteres ambiguos (I l 1, O o 0)',
     'strength' => array('Débil', 'Media', 'Fuerte', 'Muy fuerte'),
     'bits' => '≈ %d bits',
+    'faq-report' => array('Solicitar una distribución de teclado o informar de un error', '¿Falta una distribución o una tecla es incorrecta? Indique la distribución, el sistema (Windows, macOS, Linux) y el carácter en una incidencia de GitHub:', 'abrir una incidencia'),
     'source-code' => 'Código fuente',
     'kb-js' => array(
         'shift' => 'Mayús',
