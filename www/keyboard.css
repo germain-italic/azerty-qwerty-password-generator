@@ -309,16 +309,6 @@ body {
   color: var(--accent);
 }
 
-.kb-sentence {
-  line-height: 2.4;
-}
-
-.kb-sentence select {
-  display: inline-block;
-  width: auto;
-  vertical-align: baseline;
-}
-
 @media (max-width: 36em) {
   .step {
     padding: 1rem .75rem;

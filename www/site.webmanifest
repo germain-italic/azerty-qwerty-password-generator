@@ -1,16 +1,12 @@
 {
-    "name": "AZERTY QWERTY password generator",
-    "short_name": "AZERTY QWERTY",
+    "name": "TypeMundo — keyboard layout converter",
+    "short_name": "TypeMundo",
     "icons": [
         {
-            "src": "/android-chrome-192x192.png",
-            "sizes": "192x192",
-            "type": "image/png"
-        },
-        {
-            "src": "/android-chrome-384x384.png",
-            "sizes": "384x384",
-            "type": "image/png"
+            "src": "/favicon.svg",
+            "sizes": "any",
+            "type": "image/svg+xml",
+            "purpose": "any"
         }
     ],
     "theme_color": "#333333",
