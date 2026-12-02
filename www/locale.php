@@ -7,10 +7,10 @@
 //--------------------------------------------------------------------------------------//
 
 $locale['FR']['lang']          = 'fr';
-$locale['FR']['title']        = 'Convertisseur AZERTY ↔ QWERTY et mots de passe — TypeMundo';
-$locale['FR']['description']  = 'Clavier AZERTY, ordinateur distant en QWERTY (KVM, iDRAC, BIOS, VM) ? Voyez les touches à presser, convertissez un texte et créez un mot de passe qui se tape pareil.';
-$locale['FR']['cover-heading'] = 'Convertisseur de clavier AZERTY ↔ QWERTY';
-$locale['FR']['lead']         = 'Votre clavier et l’ordinateur distant n’ont pas la même disposition ? TypeMundo indique les touches à presser et crée des mots de passe qui se tapent pareil des deux côtés.';
+$locale['FR']['title']        = 'Convertisseur de clavier AZERTY, QWERTY, QWERTZ et mots de passe — TypeMundo';
+$locale['FR']['description']  = 'Clavier AZERTY, QWERTY, QWERTZ, cyrillique ou JIS, et ordinateur distant réglé autrement (KVM, iDRAC, BIOS, VM) ? Touches à presser, texte converti, mot de passe compatible.';
+$locale['FR']['cover-heading'] = 'Convertisseur de clavier AZERTY, QWERTY, QWERTZ';
+$locale['FR']['lead']         = 'Votre clavier et l’ordinateur distant n’ont pas la même disposition ? TypeMundo indique les touches à presser et crée des mots de passe qui se tapent pareil des deux côtés. 15 dispositions PC et Mac : AZERTY, QWERTY, QWERTZ, cyrillique (ЙЦУКЕН) et japonais (JIS).';
 $locale['FR']['length']        = 'Longueur';
 $locale['FR']['letters']       = 'Lettres';
 $locale['FR']['numbers']       = 'Chiffres';
@@ -45,7 +45,7 @@ $locale['FR']['pass-placeholder'] = 'Saisissez ou collez le texte à obtenir sur
 $locale['FR']['kb-empty']     = 'Saisissez un texte ou créez un mot de passe : les touches à presser s’afficheront ici.';
 $locale['FR']['og-locale']    = 'fr_FR';
 $locale['FR']['about-title']  = 'Pourquoi le texte change d’un clavier à l’autre ?';
-$locale['FR']['about-1']      = 'Une touche envoie sa position, pas ce qui est écrit dessus. Si l’ordinateur distant est réglé sur une autre disposition, la même position produit un autre caractère : le A d’un clavier AZERTY devient un Q sur un ordinateur réglé en QWERTY.';
+$locale['FR']['about-1']      = 'Une touche envoie sa position, pas ce qui est écrit dessus. Si l’ordinateur distant est réglé sur une autre disposition, la même position produit un autre caractère : le A d’un clavier AZERTY devient un Q en QWERTY, le Z d’un QWERTZ devient un Y, et le Й d’un clavier russe un Q.';
 $locale['FR']['credits'] = 'Réalisé par';
 $locale['FR']['about-2']      = 'Le générateur ne garde que les caractères identiques sur les deux claviers, puis tire le mot de passe avec l’aléatoire cryptographique du navigateur. Rien n’est envoyé au serveur.';
 $locale['FR']['kb-local']      = 'Disposition du clavier source';
@@ -58,6 +58,7 @@ $locale['FR']['uses-title']   = 'Quand l’utiliser ?';
 $locale['FR']['uses']         = array('Console KVM, iDRAC, iLO ou IPMI d’un serveur', 'BIOS, UEFI ou chargeur de démarrage, souvent en QWERTY US', 'Machine virtuelle, VNC ou bureau à distance mal réglés', 'Ordinateur prêté ou clavier étranger en déplacement');
 $locale['FR']['faq-title']    = 'Questions fréquentes';
 $locale['FR']['faq']          = array(
+    array('Quelles dispositions de clavier sont prises en charge ?', 'Anglais US et UK, français (France, Belgique, Suisse, Canada multilingue), allemand, suisse allemand, espagnol, italien, tchèque, finnois, russe, ukrainien et japonais (JIS), chacune en version PC et Mac.'),
     array('Quels caractères sont identiques en AZERTY et en QWERTY ?', 'Sur un PC : les lettres sauf A, Q, W, Z et M, le signe = et les signes du pavé numérique / * - +. Les chiffres du haut demandent Maj en AZERTY ; ceux du pavé numérique sont identiques.'),
     array('Pourquoi mon mot de passe est refusé sur une console distante ?', 'La console traduit les touches selon sa propre disposition, souvent QWERTY US. Un mot de passe tapé en AZERTY arrive donc modifié. Tapez les touches indiquées ici, ou utilisez un mot de passe compatible.'),
     array('Mes données sont-elles envoyées ?', 'Non. La conversion et la génération se font dans votre navigateur ; le serveur ne reçoit ni texte ni mot de passe.'),
@@ -74,10 +75,10 @@ $locale['FR']['kb-js']         = array('shift' => 'Maj', 'altgr-pc' => 'AltGr', 
 //--------------------------------------------------------------------------------------//
 
 $locale['EN']['lang']          = 'en';
-$locale['EN']['title']        = 'AZERTY ↔ QWERTY keyboard converter & password generator — TypeMundo';
-$locale['EN']['description']  = 'Your keyboard and the remote computer (KVM, iDRAC, BIOS, VM) use different layouts? See which keys to press, convert text and create passwords that type the same.';
-$locale['EN']['cover-heading'] = 'Keyboard layout converter';
-$locale['EN']['lead']         = 'Your keyboard and the remote computer use different layouts? TypeMundo shows which keys to press and creates passwords that type the same on both sides.';
+$locale['EN']['title']        = 'Keyboard layout converter: AZERTY, QWERTY, QWERTZ & passwords — TypeMundo';
+$locale['EN']['description']  = 'AZERTY, QWERTY, QWERTZ, Cyrillic or JIS keyboard, and a remote computer set to another layout (KVM, iDRAC, BIOS, VM)? See which keys to press, convert text, create compatible passwords.';
+$locale['EN']['cover-heading'] = 'Keyboard layout converter: AZERTY, QWERTY, QWERTZ';
+$locale['EN']['lead']         = 'Your keyboard and the remote computer use different layouts? TypeMundo shows which keys to press and creates passwords that type the same on both sides. 15 PC and Mac layouts: AZERTY, QWERTY, QWERTZ, Cyrillic (ЙЦУКЕН) and Japanese (JIS).';
 $locale['EN']['length']        = 'Length';
 $locale['EN']['letters']       = 'Letters';
 $locale['EN']['numbers']       = 'Numbers';
@@ -112,7 +113,7 @@ $locale['EN']['pass-placeholder'] = 'Enter or paste the text you want on the oth
 $locale['EN']['kb-empty']     = 'Enter text or create a password to see which keys to press.';
 $locale['EN']['og-locale']    = 'en_US';
 $locale['EN']['about-title']  = 'Why does text change from one keyboard to another?';
-$locale['EN']['about-1']      = 'A key sends its position, not the label printed on it. If the remote computer uses another layout, the same position produces another character: the A of an AZERTY keyboard becomes a Q on a computer set to QWERTY.';
+$locale['EN']['about-1']      = 'A key sends its position, not the label printed on it. If the remote computer uses another layout, the same position produces another character: the A of an AZERTY keyboard becomes a Q in QWERTY, the Z of a QWERTZ keyboard becomes a Y, and the Й of a Russian keyboard a Q.';
 $locale['EN']['credits'] = 'Made by';
 $locale['EN']['about-2']      = 'The generator keeps only the characters that are identical on both keyboards, then draws the password with the browser’s cryptographic random generator. Nothing is sent to the server.';
 $locale['EN']['kb-local']      = 'Source keyboard layout';
@@ -125,6 +126,7 @@ $locale['EN']['uses-title']   = 'When to use it?';
 $locale['EN']['uses']         = array('Server KVM, iDRAC, iLO or IPMI console', 'BIOS, UEFI or boot loader, often in US QWERTY', 'Virtual machine, VNC or remote desktop with the wrong layout', 'Borrowed computer or foreign keyboard while travelling');
 $locale['EN']['faq-title']    = 'Frequently asked questions';
 $locale['EN']['faq']          = array(
+    array('Which keyboard layouts are supported?', 'English (US, UK), French (France, Belgium, Switzerland, Canadian multilingual), German, Swiss German, Spanish, Italian, Czech, Finnish, Russian, Ukrainian and Japanese (JIS), each in PC and Mac versions.'),
     array('Which characters are the same on AZERTY and QWERTY?', 'On a PC: letters except A, Q, W, Z and M, the = sign and the keypad signs / * - +. Top-row digits need Shift on AZERTY; keypad digits are the same.'),
     array('Why is my password rejected on a remote console?', 'The console translates keys with its own layout, often US QWERTY, so a password typed on another layout arrives changed. Press the keys shown here, or use a compatible password.'),
     array('Is my data sent anywhere?', 'No. Conversion and generation run in your browser; the server receives neither text nor passwords.'),
