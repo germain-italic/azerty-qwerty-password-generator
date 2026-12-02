@@ -104,6 +104,8 @@ return array(
     ),
     'no-keypad' => 'Sin teclado numérico',
     'no-ambiguous' => 'Sin caracteres ambiguos (I l 1, O o 0)',
+    'strength' => array('Débil', 'Media', 'Fuerte', 'Muy fuerte'),
+    'bits' => '≈ %d bits',
     'source-code' => 'Código fuente',
     'kb-js' => array(
         'shift' => 'Mayús',

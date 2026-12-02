@@ -136,6 +136,27 @@
             copyButton.disabled = !passwordField.value;
         }
         updateAlphabet();
+        updateStrength();
+    }
+
+    // Strength in bits: length × log2(alphabet); the generator's alphabet when every character belongs to it,
+    // otherwise the character classes present (typed or pasted password)
+    function updateStrength() {
+        var value = Array.from(passwordField.value), alphabet = generateButton.dataset.alphabet || '', pool = 0;
+        if (value.length && value.every(function (character) { return alphabet.includes(character); })) {
+            pool = alphabet.length;
+        } else {
+            [[/[a-z]/, 26], [/[A-Z]/, 26], [/[0-9]/, 10], [/[^a-zA-Z0-9]/, 33]].forEach(function (group) {
+                if (value.some(function (character) { return group[0].test(character); })) pool += group[1];
+            });
+        }
+        var bits = pool > 1 ? Math.round(value.length * Math.log2(pool)) : 0;
+        var level = bits < 40 ? 0 : bits < 60 ? 1 : bits < 80 ? 2 : 3;
+        var bar = document.getElementById('strength-bar');
+        bar.style.width = Math.min(100, bits / 1.28) + '%';
+        bar.dataset.level = value.length ? level : '';
+        document.getElementById('strength-label').textContent = value.length
+            ? T.strength[level] + ' · ' + T.bits.replace('%d', bits) : '';
     }
 
     function updateAlphabet() {
@@ -227,17 +248,10 @@
         convertResult.hidden = !converting;
         document.getElementById('convert-entry').hidden = !converting;
         document.getElementById('password-entry').hidden = converting;
-        if (converting) {
-            pairControls.parentNode.insertBefore(pairControls, document.getElementById('convert-entry'));
-        } else {
-            document.getElementById('password-entry').insertAdjacentElement('afterend', pairControls);
-        }
+        pairControls.parentNode.insertBefore(pairControls, document.getElementById('convert-entry'));
         reveal.hidden = converting;
         if (converting) setGuideVisible(true);
         else setPasswordVisible(passwordVisible);
-        copyButton.classList.toggle('btn-primary', !converting);
-        copyButton.classList.toggle('btn-outline-light', converting);
-        copyButton.hidden = converting;
         updateConversion();
         if (!converting && !passwordField.value) generatePassword();
         savePreferences();
@@ -263,7 +277,7 @@
     document.getElementById('mode-generate').addEventListener('click', function () { setMode('generate'); });
     var cssMaskSupported = !!(window.CSS && CSS.supports('-webkit-text-security', 'disc'));
     textField.addEventListener('input', updateConversion);
-    passwordField.addEventListener('input', updateConversion);
+    passwordField.addEventListener('input', function () { copyStatus.textContent = ''; updateConversion(); });
     var detecting = false;
     [local, remote].forEach(function (select) {
         select.addEventListener('change', function () {
@@ -287,6 +301,30 @@
             savePreferences();
         });
     });
+    // length pills mirror the hidden <select id="length">
+    var lengthSelect = document.getElementById('length');
+    var lengthPills = Array.from(document.querySelectorAll('.length-pills [data-length]'));
+    function syncLengthPills() {
+        lengthPills.forEach(function (pill) {
+            pill.setAttribute('aria-checked', pill.dataset.length === lengthSelect.value ? 'true' : 'false');
+            pill.tabIndex = pill.dataset.length === lengthSelect.value ? 0 : -1;
+        });
+    }
+    lengthPills.forEach(function (pill, index) {
+        pill.addEventListener('click', function () {
+            lengthSelect.value = pill.dataset.length;
+            lengthSelect.dispatchEvent(new Event('change', {bubbles: true}));
+        });
+        pill.addEventListener('keydown', function (event) {
+            var step = {ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1}[event.key];
+            if (!step) return;
+            event.preventDefault();
+            var next = lengthPills[(index + step + lengthPills.length) % lengthPills.length];
+            next.focus();
+            next.click();
+        });
+    });
+    lengthSelect.addEventListener('change', syncLengthPills);
     document.getElementById('length').addEventListener('change', function () {
         updateAlphabet();
         if (mode === 'generate') generatePassword();
@@ -378,6 +416,7 @@
         document.getElementById('no-ambiguous').checked = preferences.noAmbiguous;
         keyboardChoiceChanged = preferences.keyboardChosen;
     }
+    syncLengthPills();
     keyboards.render();
     setMode(preferences ? preferences.mode : 'convert');
     if (!keyboardChoiceChanged) detectSourceLayout();

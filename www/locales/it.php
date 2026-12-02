@@ -100,6 +100,8 @@ return array(
     ),
     'no-keypad' => 'Senza tastierino numerico',
     'no-ambiguous' => 'Senza caratteri ambigui (I l 1, O o 0)',
+    'strength' => array('Debole', 'Media', 'Forte', 'Molto forte'),
+    'bits' => '≈ %d bit',
     'source-code' => 'Codice sorgente',
     'kb-js' => array(
         'shift' => 'Maiusc',

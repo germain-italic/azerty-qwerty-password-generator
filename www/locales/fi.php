@@ -104,6 +104,8 @@ return array(
     ),
     'no-keypad' => 'Ei numeronäppäimistöä',
     'no-ambiguous' => 'Ei sekoittuvia merkkejä (I l 1, O o 0)',
+    'strength' => array('Heikko', 'Kohtalainen', 'Vahva', 'Erittäin vahva'),
+    'bits' => '≈ %d bittiä',
     'source-code' => 'Lähdekoodi',
     'kb-js' => array(
         'shift' => 'Vaihto',

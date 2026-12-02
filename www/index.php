@@ -188,20 +188,21 @@ $ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' :
                     </div>
                     <div id="password-entry" hidden>
                         <label class="field-label" for="password"><?php echo $locale[$lang]['password-label'] ?></label>
-                        <div class="input-group password-input-group">
-                            <div class="input-group-prepend">
-                                <button id="generate-password" type="button" class="btn btn-outline-light icon-button" aria-label="<?php echo $locale[$lang]['submit'] ?>" title="<?php echo $locale[$lang]['submit'] ?>">
-                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4l2-2"/><path d="M20 20v-5h-5"/></svg>
-                                </button>
-                            </div>
-                            <input id="password" class="form-control masked" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore maxlength="128" placeholder="<?php echo htmlspecialchars($locale[$lang]['password-placeholder'], ENT_QUOTES) ?>">
-                            <div class="input-group-append">
-                                <button id="password-reveal" type="button" class="btn btn-outline-light icon-button reveal-password" hidden aria-pressed="false" aria-label="<?php echo $locale[$lang]['show'] ?>" title="<?php echo $locale[$lang]['show'] ?>" data-show="<?php echo $locale[$lang]['show'] ?>" data-hide="<?php echo $locale[$lang]['hide'] ?>">
+                        <div class="pw-box">
+                            <input id="password" class="pw-input masked" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore maxlength="128" placeholder="<?php echo htmlspecialchars($locale[$lang]['password-placeholder'], ENT_QUOTES) ?>">
+                            <div class="pw-actions">
+                                <button id="password-reveal" type="button" class="pw-btn reveal-password" aria-pressed="false" aria-label="<?php echo $locale[$lang]['show'] ?>" title="<?php echo $locale[$lang]['show'] ?>" data-show="<?php echo $locale[$lang]['show'] ?>" data-hide="<?php echo $locale[$lang]['hide'] ?>">
                                     <svg class="icon-eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
                                     <svg class="icon-eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.2A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a15.7 15.7 0 0 1-3.2 4.1M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7c1.2 0 2.3-.3 3.3-.7"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
                                 </button>
+                                <button id="generate-password" type="button" class="pw-btn" aria-label="<?php echo $locale[$lang]['submit'] ?>" title="<?php echo $locale[$lang]['submit'] ?>">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4l2-2"/><path d="M20 20v-5h-5"/></svg>
+                                </button>
+                                <button id="copy-result" type="button" class="pw-btn pw-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span><?php echo $locale[$lang]['copy'] ?></span></button>
                             </div>
                         </div>
+                        <div class="pw-meter" aria-hidden="true"><span id="strength-bar"></span></div>
+                        <p id="strength-label" class="pw-strength" aria-live="polite"></p>
                     </div>
                     <div id="pair-controls" class="pair-controls">
                         <div class="pair-source">
@@ -220,21 +221,33 @@ $ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' :
                     </div>
                     <input type="hidden" id="kb-helper-text" value="">
                     <div id="generator-options" hidden>
-                        <div class="generator-controls">
-                            <label for="length"><?php echo $locale[$lang]['length'] ?></label>
-                            <select class="form-control form-control-sm" id="length">
+                        <div class="opt-row">
+                            <span class="opt-label" id="length-label"><?php echo $locale[$lang]['length'] ?></span>
+                            <div class="length-pills" role="radiogroup" aria-labelledby="length-label">
+                                <?php foreach (array(8, 12, 16, 24, 32, 48, 64, 128) as $length) : ?>
+                                <button type="button" role="radio" data-length="<?php echo $length ?>" aria-checked="<?php echo $length === 16 ? 'true' : 'false' ?>"><?php echo $length ?></button>
+                                <?php endforeach ?>
+                            </div>
+                            <select id="length" hidden>
                                 <?php foreach (array(8, 12, 16, 24, 32, 48, 64, 128) as $length) : ?>
                                 <option value="<?php echo $length ?>" <?php echo $length === 16 ? 'selected' : '' ?>><?php echo $length ?></option>
                                 <?php endforeach ?>
                             </select>
-                            <label class="form-check"><input type="checkbox" id="include-letters" checked> <?php echo $locale[$lang]['letters'] ?></label>
-                            <label class="form-check"><input type="checkbox" id="include-numbers" checked> <?php echo $locale[$lang]['numbers'] ?></label>
-                            <label class="form-check"><input type="checkbox" id="include-signs" checked> <?php echo $locale[$lang]['specials'] ?></label>
-                            <label class="form-check"><input type="checkbox" id="compatible-only" checked> <?php echo $locale[$lang]['compatible-only'] ?></label>
-                            <label class="form-check"><input type="checkbox" id="no-keypad"> <?php echo $locale[$lang]['no-keypad'] ?></label>
-                            <label class="form-check"><input type="checkbox" id="no-ambiguous"> <?php echo $locale[$lang]['no-ambiguous'] ?></label>
                         </div>
-                        <p class="small-note"><span id="alphabet-info" aria-live="polite"></span><br><code id="alphabet-characters"></code></p>
+                        <div class="opt-row chips">
+                            <label class="chip"><input type="checkbox" id="include-letters" checked><span><?php echo $locale[$lang]['letters'] ?></span></label>
+                            <label class="chip"><input type="checkbox" id="include-numbers" checked><span><?php echo $locale[$lang]['numbers'] ?></span></label>
+                            <label class="chip"><input type="checkbox" id="include-signs" checked><span><?php echo $locale[$lang]['specials'] ?></span></label>
+                        </div>
+                        <div class="opt-row chips">
+                            <label class="chip"><input type="checkbox" id="compatible-only" checked><span><?php echo $locale[$lang]['compatible-only'] ?></span></label>
+                            <label class="chip"><input type="checkbox" id="no-keypad"><span><?php echo $locale[$lang]['no-keypad'] ?></span></label>
+                            <label class="chip"><input type="checkbox" id="no-ambiguous"><span><?php echo $locale[$lang]['no-ambiguous'] ?></span></label>
+                        </div>
+                        <details class="alphabet">
+                            <summary id="alphabet-info" aria-live="polite"></summary>
+                            <code id="alphabet-characters"></code>
+                        </details>
                     </div>
                     <div id="conversion-result" class="conversion-result">
                         <p class="field-label" id="converted-label"><?php echo $locale[$lang]['converted-label'] ?></p>
@@ -246,10 +259,7 @@ $ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' :
                         </div>
                         <p id="conversion-note" class="small-note" aria-live="polite"></p>
                     </div>
-                    <div class="result-actions">
-                        <button id="copy-result" type="button" class="btn btn-outline-light"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span><?php echo $locale[$lang]['copy'] ?></span></button>
-                        <span id="copy-status" role="status" class="small-note"></span>
-                    </div>
+                    <p id="copy-status" role="status" class="small-note"></p>
                     <p class="privacy-note"><?php echo $locale[$lang]['privacy-note'] ?></p>
                 </div>
             </section>
@@ -310,6 +320,8 @@ $ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' :
         'alphabet' => $locale[$lang]['alphabet-info'],
         'alphabetAll' => $locale[$lang]['alphabet-all'],
         'colon' => $locale[$lang]['colon'],
+        'strength' => $locale[$lang]['strength'],
+        'bits' => $locale[$lang]['bits'],
         'missing' => $locale[$lang]['conversion-missing'],
         'copyDone' => $locale[$lang]['copy-done'],
         'copyError' => $locale[$lang]['copy-error'],
