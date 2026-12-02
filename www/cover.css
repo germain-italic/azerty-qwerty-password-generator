@@ -106,14 +106,34 @@ body {
  * Footer
  */
 .mastfoot {
-  color: rgba(255, 255, 255, .5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  padding: 1.25rem 0;
+  color: rgba(255, 255, 255, .7);
+  font-size: .88rem;
+}
+
+.italic-credit {
+  display: inline-flex;
+  align-items: center;
+  padding: .35rem .5rem;
+  border-radius: .25rem;
+  background: #fff;
+}
+
+.italic-credit img {
+  display: block;
 }
 
 
-#password {
-  width:auto;
-  margin: 0 auto;
-  text-align:center;
+#password,
+#source-text {
+  width: 100%;
+  min-height: 5rem;
+  margin: .25rem auto 0;
+  text-align: left;
   font-family: monospace;
 }
 
@@ -128,15 +148,168 @@ body {
   flex-wrap: wrap;
 }
 
-/* GitHub ribbon top left (clear of the FR / EN switch), hidden on phones where it would cover the title */
-@media (max-width: 36em) {
-  .github-fork-ribbon {
-    display: none;
-  }
-}
-
 /* password masked without type="password" (no "save password" prompt) */
 #password.masked {
   -webkit-text-security: disc;
   text-security: disc;
+}
+
+.masthead-brand {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 800;
+  letter-spacing: -.04em;
+}
+
+.masthead-brand:hover { text-decoration: none; }
+
+.mode-switch {
+  display: flex;
+  gap: .5rem;
+  margin: 1.25rem 0;
+  padding: .3rem;
+  border: 1px solid #555;
+  border-radius: .6rem;
+  background: #292929;
+}
+
+.mode-tab {
+  flex: 1;
+  padding: .7rem .8rem;
+  border: 0;
+  border-radius: .4rem;
+  background: transparent;
+  color: rgba(255,255,255,.72);
+  font-weight: 700;
+}
+
+.mode-tab.active {
+  background: #ffd54f;
+  color: #222;
+}
+
+.mode-panel {
+  padding: 1rem;
+  border: 1px solid #555;
+  border-radius: .6rem;
+  background: rgba(255,255,255,.035);
+}
+
+.field-label { display: block; margin: 0 0 .35rem; font-weight: 700; }
+.generator-controls { display: flex; flex-wrap: wrap; align-items: center; gap: .7rem; margin-top: .8rem; }
+.generator-controls label { margin: 0; }
+.generator-controls .form-check { padding: 0; }
+.generator-controls select { width: auto; }
+.small-note, .privacy-note { margin: .55rem 0 0; color: rgba(255,255,255,.65); font-size: .82rem; }
+.result-actions { display: flex; align-items: center; gap: .7rem; margin-top: .7rem; }
+.conversion-result { margin-top: 1.1rem; }
+.converted-output {
+  min-height: 3.2rem;
+  padding: .65rem .8rem;
+  border: 1px solid #666;
+  border-radius: .25rem;
+  background: #222;
+  color: #fff;
+  font-family: monospace;
+  text-align: left;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  user-select: none;
+}
+.reveal-password { margin-top: .5rem; }
+
+@media (max-width: 36em) {
+  .masthead-brand { display: block; margin-bottom: .5rem; text-align: center; }
+  .mode-switch { flex-direction: row; }
+  .generator-controls { align-items: flex-start; }
+}
+
+/* Keep the first view focused on the action and its result. */
+.step {
+  border: 0;
+  background: transparent;
+  padding: .5rem 0 1rem;
+}
+.mode-switch { margin-top: .5rem; }
+.mode-tab { min-height: 3rem; }
+.converted-output {
+  display: flex;
+  align-items: center;
+  min-height: 4rem;
+  font-size: 1.25rem;
+}
+.password-input-group { width: 100%; }
+.password-input-group .form-control { flex: 1 1 0; width: 1%; min-width: 0; }
+.password-input-group .input-group-prepend { display: flex; margin-right: -1px; }
+.password-input-group #generate-password { width: 3.2rem; height: auto; padding: .4rem; }
+.password-input-group #generate-password svg { width: 1.25rem; height: 1.25rem; }
+.password-input-group #generate-password[aria-busy="true"] svg { animation: password-refresh .5s linear infinite; }
+@keyframes password-refresh { to { transform: rotate(360deg); } }
+.icon-button { display: inline-flex; align-items: center; justify-content: center; }
+.icon-button svg,
+#copy-result svg { width: 1.15rem; height: 1.15rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+#password-reveal { width: 3rem; padding: .4rem; }
+.password-input-group #password { flex: 1 1 0; width: 1%; min-width: 0; min-height: 3.6rem; margin: 0; }
+.password-input-group #password-reveal { height: auto; margin: 0; }
+#password-reveal[aria-pressed="false"] .icon-eye-open,
+#password-reveal[aria-pressed="true"] .icon-eye-closed { display: none; }
+#copy-result { display: inline-flex; align-items: center; justify-content: center; gap: .55rem; }
+#copy-result.btn-primary { width: 100%; min-height: 3rem; font-weight: 700; }
+.result-actions { flex-wrap: wrap; }
+#copy-status { width: 100%; }
+.converted-output-wrapper { position: relative; }
+.converted-output { padding-right: 3rem; }
+.copy-converted-button {
+  position: absolute;
+  top: .45rem;
+  right: .45rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: .35rem;
+  border: 0;
+  border-radius: .25rem;
+  background: #444;
+  color: #fff;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .12s ease-in-out;
+}
+.copy-converted-button svg { width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.converted-output-wrapper:hover .copy-converted-button,
+.copy-converted-button:focus-visible { opacity: 1; pointer-events: auto; }
+.copy-converted-button:disabled { display: none; }
+@media (hover: none) { .copy-converted-button:not(:disabled) { opacity: 1; pointer-events: auto; } }
+#pair-controls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: .55rem;
+  margin: .9rem 0;
+  font-size: .88rem;
+}
+.pair-source,
+.pair-target {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: .35rem;
+  min-width: 0;
+}
+.pair-source > span,
+.pair-target > span { white-space: nowrap; }
+.pair-source .form-control,
+.pair-target .form-control { min-width: 0; height: 2.4rem; padding: .25rem .4rem; font-size: .85rem; }
+.pair-arrow { color: #ffd54f; font-size: 1.25rem; font-weight: 700; }
+.key-guide-title { margin: 0 0 .75rem; font-size: 1.15rem; }
+@media (max-width: 36em) {
+  .step { padding: .25rem 0 .75rem; }
+  .mode-switch { gap: .25rem; padding: .2rem; }
+  .mode-tab { padding: .55rem .35rem; font-size: .92rem; }
+  .mode-panel { padding: .8rem; }
+  #pair-controls { grid-template-columns: minmax(0, 1fr); gap: .45rem; }
+  .pair-arrow { display: none; }
+
 }

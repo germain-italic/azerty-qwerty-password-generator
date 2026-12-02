@@ -9,10 +9,30 @@ if (isset($_GET['lang'])) {
     header('Vary: Accept-Language');
 }
 include('locale.php');
+$keyboardLayouts = json_decode((string) @file_get_contents(__DIR__ . '/keyboard-layouts.json'), true);
+if (!is_array($keyboardLayouts)) {
+    http_response_code(500);
+    exit('Keyboard layout catalogue missing or invalid (www/keyboard-layouts.json).');
+}
 
-// password generator
-include('generator.php');
-header('Cache-Control: no-store'); // the page contains a password
+function keyboardOptions($layouts, $lang, $selected) {
+    foreach (['pc' => 'PC', 'mac' => 'Mac'] as $platform => $name) {
+        echo '<optgroup label="' . $name . '">';
+        foreach ($layouts as $id => $layout) {
+            if ($layout['platform'] !== $platform) {
+                continue;
+            }
+            $label = $layout['label'][$lang] . ' · ' . $name . ' · ' . $layout['geometry'];
+            echo '<option value="' . htmlspecialchars($id, ENT_QUOTES) . '"'
+                . ($selected === $id ? ' selected' : '') . '>'
+                . htmlspecialchars($label, ENT_QUOTES) . '</option>';
+        }
+        echo '</optgroup>';
+    }
+}
+
+// Passwords are generated in the browser and are never sent to this server.
+header('Cache-Control: no-store');
 
 // URLs for canonical, hreflang and social cards: "/" adapts to the browser, "/?lang=FR|EN" are fixed
 $host = preg_replace('/[^a-z0-9.:-]/i', '', isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : '');
@@ -26,6 +46,24 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <script>
+        (function () {
+            try {
+                var requested = new URLSearchParams(location.search).get('lang');
+                if (requested === 'FR' || requested === 'EN') {
+                    localStorage.setItem('typemundo-language', requested);
+                    return;
+                }
+                var saved = localStorage.getItem('typemundo-language');
+                var current = document.documentElement.lang === 'fr' ? 'FR' : 'EN';
+                if ((saved === 'FR' || saved === 'EN') && saved !== current) {
+                    location.replace(location.pathname + '?lang=' + saved);
+                }
+            } catch (error) {
+                // Language selection continues to work through the visible FR / EN links.
+            }
+        }());
+    </script>
     <title><?php echo $locale[$lang]['title'] ?></title>
     <meta name="description" content="<?php echo htmlspecialchars($locale[$lang]['description'], ENT_QUOTES) ?>">
     <link rel="canonical" href="<?php echo $canonical ?>">
@@ -37,7 +75,7 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
     <meta property="og:url" content="<?php echo $canonical ?>">
     <meta property="og:title" content="<?php echo htmlspecialchars($locale[$lang]['title'], ENT_QUOTES) ?>">
     <meta property="og:description" content="<?php echo htmlspecialchars($locale[$lang]['description'], ENT_QUOTES) ?>">
-    <meta property="og:image" content="<?php echo $base ?>android-chrome-384x384.png">
+    <meta property="og:image" content="<?php echo $base ?>favicon.svg">
     <meta property="og:locale" content="<?php echo $locale[$lang]['og-locale'] ?>">
     <meta name="twitter:card" content="summary">
 
@@ -48,12 +86,10 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
         'description' => $locale[$lang]['description'],
         'url' => $canonical,
         'inLanguage' => $locale[$lang]['lang'],
-        'applicationCategory' => 'SecurityApplication',
+        'applicationCategory' => 'UtilitiesApplication',
         'operatingSystem' => 'Any',
         'isAccessibleForFree' => true,
         'offers' => array('@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'EUR'),
-        'author' => array('@type' => 'Person', 'name' => 'Germain-Italic', 'url' => 'https://github.com/germain-italic'),
-        'codeRepository' => 'https://github.com/germain-italic/azerty-qwerty-password-generator',
     ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
@@ -61,14 +97,11 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
 
     <link href="cover.css" rel="stylesheet">
     <link href="keyboard.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-fork-ribbon-css/0.2.3/gh-fork-ribbon.min.css" />
 
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
     <link rel="manifest" href="/site.webmanifest">
-    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5">
-    <meta name="msapplication-TileColor" content="#da532c">
+    <link rel="mask-icon" href="/favicon.svg" color="#ffd54f">
+    <meta name="msapplication-TileColor" content="#ffd54f">
     <meta name="theme-color" content="#333333">
 
     <?php
@@ -81,11 +114,10 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
 
 <body class="text-center">
 
-    <a class="github-fork-ribbon left-top" href="https://github.com/germain-italic/azerty-qwerty-password-generator/fork" data-ribbon="<?php echo $locale[$lang]['fork'] ?>" title="<?php echo $locale[$lang]['fork'] ?>" target="_blank"><?php echo $locale[$lang]['fork'] ?></a>
-
     <div class="cover-container d-flex h-100 p-3 mx-auto flex-column">
         <header class="masthead mb-auto">
             <div class="inner">
+                <a class="masthead-brand" href="/" aria-label="TypeMundo">TypeMundo</a>
                 <nav class="nav nav-masthead justify-content-center">
                     <a class="nav-link <?php echo $lang == 'FR' ? 'active' : '' ?>" href="/?lang=FR">FR</a>
                     <a class="nav-link <?php echo $lang == 'EN' ? 'active' : '' ?>" href="/?lang=EN">EN</a>
@@ -97,128 +129,84 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
             <h1 class="cover-heading"><?php echo $locale[$lang]['cover-heading'] ?></h1>
             <p class="lead"><?php echo $locale[$lang]['lead'] ?></p>
 
-
-            <section class="step" aria-labelledby="step1-title">
-                <h2 class="step-title" id="step1-title"><span class="step-num">1</span><?php echo $locale[$lang]['step1'] ?></h2>
-
-            <form action="/?lang=<?php echo $lang ?>" method="POST" class="form-inline">
-
-                <div class="d-flex justify-content-center mb-3 align-items-center full-width">
-                    <div class="p-2 col-auto">
-                        <label class="form-check-label" for="length"><?php echo $locale[$lang]['length'] ?></label>
-                    </div>
-
-                    <div class="p-2 col-auto">
-                        <select class="form-control" id="length" name="length">
-                            <?php
-                            $default = isset($_POST['length']) ? (int) $_POST['length'] : 16;
-                            foreach(PASSWORD_LENGTHS as $length) :
-                                ?>
-                            <option value="<?php echo $length ?>"
-                                <?php echo $length == $default ? 'selected="selected"' : '' ?>><?php echo $length ?>
-                            </option>
-                            <?php
-                            endforeach
-                            ?>
-                        </select>
-                    </div>
-
-                    <div class="p-2 col-auto">
-                        <div class="form-check">
-                            <?php
-                            if ($_POST) {
-                                if (isset($_POST['letters'])) {
-                                    $checked = 'checked';
-                                } else {
-                                    $checked = '';
-                                }
-                            } else {
-                                $checked = 'checked';
-                            }
-                            ?>
-                            <input class="form-check-input" type="checkbox" id="letters" name="letters" value="1"
-                                <?php echo $checked ?>>
-                            <label class="form-check-label"
-                                for="letters"><?php echo $locale[$lang]['letters'] ?></label>
-                        </div>
-                    </div>
-
-                    <div class="p-2 col-auto">
-                        <div class="form-check">
-                            <?php
-                            if ($_POST) {
-                                if (isset($_POST['numbers'])) {
-                                    $checked = 'checked';
-                                } else {
-                                    $checked = '';
-                                }
-                            } else {
-                                $checked = 'checked';
-                            }
-                            ?>
-                            <input class="form-check-input" type="checkbox" id="numbers" name="numbers" value="1"
-                                <?php echo $checked ?>>
-                            <label class="form-check-label"
-                                for="numbers"><?php echo $locale[$lang]['numbers'] ?></label>
-                        </div>
-                    </div>
-
-                    <div class="p-2 col-auto d-flex align-items-center">
-                        <label class="form-check-label mr-2" for="specials"><?php echo $locale[$lang]['specials'] ?></label>
-                        <select class="form-control" id="specials" name="specials">
-                            <?php foreach (array('none', 'common', 'all') as $value) : ?>
-                            <option value="<?php echo $value ?>" <?php echo $value === $specials ? 'selected="selected"' : '' ?>><?php echo $locale[$lang]['specials-' . $value] ?></option>
-                            <?php endforeach ?>
-                        </select>
-                    </div>
-
-                    <div class="p-2 col-auto">
-                        <button type="submit" class="btn btn-primary" <?php if (!$_POST) : ?>autofocus<?php endif ?>><?php echo $locale[$lang]['submit'] ?></button>
-                    </div>
+            <section class="step text-left">
+                <div class="mode-switch" role="tablist" aria-label="<?php echo $locale[$lang]['mode-label'] ?>">
+                    <button id="mode-convert" class="mode-tab active" type="button" role="tab" aria-selected="true" aria-controls="mode-panel"><?php echo $locale[$lang]['mode-convert'] ?></button>
+                    <button id="mode-generate" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="mode-panel"><?php echo $locale[$lang]['mode-generate'] ?></button>
                 </div>
-            </form>
-
-                <div class="d-flex justify-content-center mt-3 full-width">
-                    <div class="p-1 col-auto">
-                        <div class="input-group">
-                            <input id="password" class="form-control masked" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore maxlength="128" placeholder="<?php echo $locale[$lang]['pass-placeholder'] ?>" value="<?php echo htmlspecialchars($pass, ENT_QUOTES) ?>" size="<?php echo max(22, strlen($pass)) ?>">
+                <div id="mode-panel" class="mode-panel" role="tabpanel">
+                    <div id="convert-entry">
+                        <label class="field-label" for="source-text"><?php echo $locale[$lang]['source-text'] ?></label>
+                        <textarea id="source-text" class="form-control" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="500" rows="3" placeholder="<?php echo htmlspecialchars($locale[$lang]['pass-placeholder'], ENT_QUOTES) ?>"></textarea>
+                    </div>
+                    <div id="password-entry" hidden>
+                        <label class="field-label" for="password"><?php echo $locale[$lang]['password-label'] ?></label>
+                        <div class="input-group password-input-group">
+                            <div class="input-group-prepend">
+                                <button id="generate-password" type="button" class="btn btn-outline-light icon-button" aria-label="<?php echo $locale[$lang]['submit'] ?>" title="<?php echo $locale[$lang]['submit'] ?>">
+                                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-4L4 9"/><path d="M4 4v5h5"/><path d="M4 13a8 8 0 0 0 14 4l2-2"/><path d="M20 20v-5h-5"/></svg>
+                                </button>
+                            </div>
+                            <input id="password" class="form-control masked" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" data-lpignore="true" data-1p-ignore data-bwignore maxlength="128" placeholder="<?php echo htmlspecialchars($locale[$lang]['password-placeholder'], ENT_QUOTES) ?>">
                             <div class="input-group-append">
-                            <button type="button" class="btn btn-outline-light reveal" data-reveal="password" aria-pressed="false" aria-label="<?php echo $locale[$lang]['show'] ?>" title="<?php echo $locale[$lang]['show'] ?>" data-show="<?php echo $locale[$lang]['show'] ?>" data-hide="<?php echo $locale[$lang]['hide'] ?>">
-                                <svg class="eye-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></svg>
-                                <svg class="eye-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.1A10.9 10.9 0 0 1 12 5c7 0 11 7 11 7a18.6 18.6 0 0 1-3.2 4M6.6 6.6A18.4 18.4 0 0 0 1 12s4 7 11 7a10.6 10.6 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
-                            </button>
+                                <button id="password-reveal" type="button" class="btn btn-outline-light icon-button reveal-password" hidden aria-pressed="false" aria-label="<?php echo $locale[$lang]['show'] ?>" title="<?php echo $locale[$lang]['show'] ?>" data-show="<?php echo $locale[$lang]['show'] ?>" data-hide="<?php echo $locale[$lang]['hide'] ?>">
+                                    <svg class="icon-eye-open" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+                                    <svg class="icon-eye-closed" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3l18 18M10.6 5.2A10.7 10.7 0 0 1 12 5c6.5 0 10 7 10 7a15.7 15.7 0 0 1-3.2 4.1M6.2 6.2C3.5 8 2 12 2 12s3.5 7 10 7c1.2 0 2.3-.3 3.3-.7"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+                                </button>
                             </div>
                         </div>
                     </div>
-                    <div class="p-1 col-auto">
-                        <button onclick="copy()" class="btn mb-2" <?php if ($_POST) : ?>autofocus<?php endif ?>><?php echo $locale[$lang]['copy'] ?></button>
+                    <div id="pair-controls" class="pair-controls">
+                        <div class="pair-source">
+                            <span><?php echo $locale[$lang]['source-short'] ?> :</span>
+                            <select id="kb-local" class="form-control" aria-label="<?php echo $locale[$lang]['kb-local'] ?>">
+                                <?php keyboardOptions($keyboardLayouts, $lang, $lang === 'FR' ? 'fr-pc' : 'us-pc'); ?>
+                            </select>
+                        </div>
+                        <span class="pair-arrow" aria-hidden="true">→</span>
+                        <div class="pair-target">
+                            <span><?php echo $locale[$lang]['target-short'] ?> :</span>
+                            <select id="kb-remote" class="form-control" aria-label="<?php echo $locale[$lang]['kb-remote'] ?>">
+                                <?php keyboardOptions($keyboardLayouts, $lang, $lang === 'FR' ? 'us-pc' : 'fr-pc'); ?>
+                            </select>
+                        </div>
                     </div>
+                    <input type="hidden" id="kb-helper-text" value="">
+                    <div id="generator-options" hidden>
+                        <div class="generator-controls">
+                            <label for="length"><?php echo $locale[$lang]['length'] ?></label>
+                            <select class="form-control form-control-sm" id="length">
+                                <?php foreach (array(8, 12, 16, 24, 32, 48, 64, 128) as $length) : ?>
+                                <option value="<?php echo $length ?>" <?php echo $length === 16 ? 'selected' : '' ?>><?php echo $length ?></option>
+                                <?php endforeach ?>
+                            </select>
+                            <label class="form-check"><input type="checkbox" id="include-letters" checked> <?php echo $locale[$lang]['letters'] ?></label>
+                            <label class="form-check"><input type="checkbox" id="include-numbers" checked> <?php echo $locale[$lang]['numbers'] ?></label>
+                            <label class="form-check"><input type="checkbox" id="include-signs" checked> <?php echo $locale[$lang]['specials'] ?></label>
+                            <label class="form-check"><input type="checkbox" id="compatible-only" checked> <?php echo $locale[$lang]['compatible-only'] ?></label>
+                        </div>
+                        <p class="small-note"><span id="alphabet-info" aria-live="polite"></span><br><code id="alphabet-characters"></code></p>
+                    </div>
+                    <div id="conversion-result" class="conversion-result">
+                        <p class="field-label" id="converted-label"><?php echo $locale[$lang]['converted-label'] ?></p>
+                        <div class="converted-output-wrapper">
+                            <div id="converted-text" class="converted-output" role="status" aria-labelledby="converted-label" aria-live="polite"><?php echo $locale[$lang]['output-placeholder'] ?></div>
+                            <button id="copy-converted" class="copy-converted-button" type="button" aria-label="<?php echo $locale[$lang]['copy'] ?>" title="<?php echo $locale[$lang]['copy'] ?>" disabled>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>
+                            </button>
+                        </div>
+                        <p id="conversion-note" class="small-note" aria-live="polite"></p>
+                    </div>
+                    <div class="result-actions">
+                        <button id="copy-result" type="button" class="btn btn-outline-light"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg><span><?php echo $locale[$lang]['copy'] ?></span></button>
+                        <span id="copy-status" role="status" class="small-note"></span>
+                    </div>
+                    <p class="privacy-note"><?php echo $locale[$lang]['privacy-note'] ?></p>
                 </div>
-                <?php if ($pass !== '') : ?>
-                <p class="step-next"><a href="#kb"><?php echo $locale[$lang]['step-next'] ?> ↓</a></p>
-                <?php endif ?>
             </section>
 
             <section id="kb" class="step kb text-left" data-i18n="<?php echo htmlspecialchars(json_encode($locale[$lang]['kb-js']), ENT_QUOTES) ?>">
-                <h2 class="step-title"><span class="step-num">2</span><?php echo $locale[$lang]['kb-heading'] ?></h2>
-                <p class="step-lead"><?php echo $locale[$lang]['kb-lead'] ?></p>
-
-                <p class="kb-sentence"><?php echo strtr($locale[$lang]['kb-sentence'], array(
-                    '{local}' => '<label class="sr-only" for="kb-local">' . $locale[$lang]['kb-local'] . '</label><select id="kb-local" class="form-control form-control-sm">
-                            <option value="fr">' . $locale[$lang]['kb-fr'] . '</option>
-                            <option value="us">' . $locale[$lang]['kb-us'] . '</option>
-                        </select>',
-                    '{computer}' => '<label class="sr-only" for="kb-computer">' . $locale[$lang]['kb-computer'] . '</label><select id="kb-computer" class="form-control form-control-sm"><option value="pc">PC</option><option value="mac">Mac</option></select>',
-                    '{remote}' => '<label class="sr-only" for="kb-remote">' . $locale[$lang]['kb-remote'] . '</label><select id="kb-remote" class="form-control form-control-sm">
-                            <option value="us">' . $locale[$lang]['kb-us'] . '</option>
-                            <option value="fr-pc">' . $locale[$lang]['kb-fr-pc'] . '</option>
-                        </select>',
-                )) ?></p>
-
-            </section>
-
-            <section class="step kb text-left" aria-labelledby="step3-title">
-                <h2 class="step-title" id="step3-title"><span class="step-num">3</span><?php echo $locale[$lang]['step3'] ?></h2>
+                <h2 class="key-guide-title"><?php echo $locale[$lang]['key-guide-convert'] ?></h2>
                 <p id="kb-empty" class="kb-hint" hidden><?php echo $locale[$lang]['kb-empty'] ?></p>
                 <p class="kb-hint"><?php echo $locale[$lang]['kb-hint'] ?></p>
                 <div class="kb-carousel">
@@ -242,56 +230,34 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
 
         </main>
 
-        <footer class="mastfoot mt-auto">
-            <div class="inner">
-                <p><?php echo $locale[$lang]['credits'] ?></p>
-            </div>
+        <footer class="mastfoot">
+            <span><?php echo $locale[$lang]['credits'] ?></span>
+            <a class="italic-credit" href="https://www.italic.fr/">
+                <img src="/italic-logo.svg" width="78" height="22" alt="Italic">
+            </a>
         </footer>
+
     </div>
 
 
+    <script type="application/json" id="app-config"><?php echo json_encode(array(
+        'alphabet' => $locale[$lang]['alphabet-info'],
+        'alphabetAll' => $locale[$lang]['alphabet-all'],
+        'missing' => $locale[$lang]['conversion-missing'],
+        'copyDone' => $locale[$lang]['copy-done'],
+        'copyError' => $locale[$lang]['copy-error'],
+        'noAlphabet' => $locale[$lang]['no-alphabet'],
+        'unavailableGroups' => $locale[$lang]['unavailable-groups'],
+        'letters' => $locale[$lang]['letters'],
+        'numbers' => $locale[$lang]['numbers'],
+        'specials' => $locale[$lang]['specials'],
+        'outputPlaceholder' => $locale[$lang]['output-placeholder'],
+        'keyGuideConvert' => $locale[$lang]['key-guide-convert'],
+        'keyGuideGenerate' => $locale[$lang]['key-guide-generate'],
+    ), JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT) ?></script>
+    <script type="application/json" id="keyboard-layouts"><?php echo json_encode($keyboardLayouts, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
     <script src="keyboard.js"></script>
-    <script>
-        // eye buttons: show or hide the field named in data-reveal; the field receives a "reveal" event.
-        // Masked by CSS on a text field, not type="password": browsers never offer to save it.
-        var cssMask = window.CSS && CSS.supports('-webkit-text-security', 'disc');
-        Array.prototype.forEach.call(document.querySelectorAll('[data-reveal]'), function (button) {
-            var field = document.getElementById(button.getAttribute('data-reveal'));
-            if (!cssMask) {
-                field.type = 'password'; // fallback where text-security is unsupported
-            }
-            button.addEventListener('click', function () {
-                var shown = field.classList.contains('masked');
-                field.classList.toggle('masked', !shown);
-                if (!cssMask) {
-                    field.type = shown ? 'text' : 'password';
-                }
-                button.classList.toggle('revealed', shown);
-                button.setAttribute('aria-pressed', shown ? 'true' : 'false');
-                button.title = button.getAttribute(shown ? 'data-hide' : 'data-show');
-                button.setAttribute('aria-label', button.title);
-                field.dispatchEvent(new CustomEvent('reveal', {detail: shown}));
-            });
-        });
-
-        // after a generation (POST), the history entry becomes a plain GET: reloading shows an empty form
-        // instead of the browser's "resubmit the form?" prompt, and the password is not generated again
-        <?php if ($_SERVER['REQUEST_METHOD'] === 'POST') : ?>
-        if (window.history && history.replaceState) {
-            history.replaceState(null, '', location.href);
-        }
-        <?php endif ?>
-
-        function copy() {
-            var copyText = document.getElementById('password');
-
-            copyText.select();
-            copyText.setSelectionRange(0, 99999);
-
-            navigator.clipboard.writeText(copyText.value);
-        }
-    </script>
-
+    <script src="app.js"></script>
 </body>
 
 </html>

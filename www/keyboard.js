@@ -2,17 +2,11 @@
  * Remote keyboard helper: which key to press on my keyboard to get a character on a remote terminal
  * (KVM console, BIOS, virtual machine, remote desktop) that uses another layout.
  * A key press sends its position, not its label: the remote layout decides the character.
- * Layouts: levels [base, Shift, AltGr], "*x" = dead key. Source: xkb tables (fr, fr(mac), us),
- * FR PC aligned on Windows (AltGr + é / è are dead keys).
  */
 (function () {
     'use strict';
 
-    var LAYOUTS = {
-    "fr-pc": {"TLDE":["²",null],"AE01":["&","1"],"AE02":["é","2","*~"],"AE03":["\"","3","#"],"AE04":["'","4","{"],"AE05":["(","5","["],"AE06":["-","6","|"],"AE07":["è","7","*`"],"AE08":["_","8","\\"],"AE09":["ç","9","^"],"AE10":["à","0","@"],"AE11":[")","°","]"],"AE12":["=","+","}"],"AD01":["a","A"],"AD02":["z","Z"],"AD03":["e","E","€"],"AD04":["r","R"],"AD05":["t","T"],"AD06":["y","Y"],"AD07":["u","U"],"AD08":["i","I"],"AD09":["o","O"],"AD10":["p","P"],"AD11":["*^","*¨"],"AD12":["$","£","¤"],"AC01":["q","Q","@"],"AC02":["s","S"],"AC03":["d","D"],"AC04":["f","F"],"AC05":["g","G"],"AC06":["h","H"],"AC07":["j","J"],"AC08":["k","K"],"AC09":["l","L"],"AC10":["m","M","µ"],"AC11":["ù","%"],"BKSL":["*","µ"],"LSGT":["<",">","|"],"AB01":["w","W"],"AB02":["x","X"],"AB03":["c","C"],"AB04":["v","V"],"AB05":["b","B"],"AB06":["n","N"],"AB07":[",","?"],"AB08":[";","."],"AB09":[":","/"],"AB10":["!","§"]},
-    "fr-mac": {"TLDE":["@","#"],"AE01":["&","1"],"AE02":["é","2"],"AE03":["\"","3"],"AE04":["'","4"],"AE05":["(","5"],"AE06":["§","6"],"AE07":["è","7"],"AE08":["!","8"],"AE09":["ç","9"],"AE10":["à","0"],"AE11":[")","°"],"AE12":["-","_"],"AD01":["a","A"],"AD02":["z","Z"],"AD03":["e","E"],"AD04":["r","R"],"AD05":["t","T"],"AD06":["y","Y"],"AD07":["u","U"],"AD08":["i","I"],"AD09":["o","O"],"AD10":["p","P"],"AD11":["*^","*¨"],"AD12":["$","*"],"AC01":["q","Q"],"AC02":["s","S"],"AC03":["d","D"],"AC04":["f","F"],"AC05":["g","G"],"AC06":["h","H"],"AC07":["j","J"],"AC08":["k","K"],"AC09":["l","L"],"AC10":["m","M"],"AC11":["ù","%"],"BKSL":["*`","£"],"LSGT":["<",">"],"AB01":["w","W"],"AB02":["x","X"],"AB03":["c","C"],"AB04":["v","V"],"AB05":["b","B"],"AB06":["n","N"],"AB07":[",","?"],"AB08":[";","."],"AB09":[":","/"],"AB10":["=","+"]},
-    "us": {"TLDE":["`","~"],"AE01":["1","!"],"AE02":["2","@"],"AE03":["3","#"],"AE04":["4","$"],"AE05":["5","%"],"AE06":["6","^"],"AE07":["7","&"],"AE08":["8","*"],"AE09":["9","("],"AE10":["0",")"],"AE11":["-","_"],"AE12":["=","+"],"AD01":["q","Q"],"AD02":["w","W"],"AD03":["e","E"],"AD04":["r","R"],"AD05":["t","T"],"AD06":["y","Y"],"AD07":["u","U"],"AD08":["i","I"],"AD09":["o","O"],"AD10":["p","P"],"AD11":["[","{"],"AD12":["]","}"],"AC01":["a","A"],"AC02":["s","S"],"AC03":["d","D"],"AC04":["f","F"],"AC05":["g","G"],"AC06":["h","H"],"AC07":["j","J"],"AC08":["k","K"],"AC09":["l","L"],"AC10":[";",":"],"AC11":["'","\""],"BKSL":["\\","|"],"LSGT":[null,null],"AB01":["z","Z"],"AB02":["x","X"],"AB03":["c","C"],"AB04":["v","V"],"AB05":["b","B"],"AB06":["n","N"],"AB07":["m","M"],"AB08":[",","<"],"AB09":[".",">"],"AB10":["/","?"]},
-    };
+    var layouts = JSON.parse(document.getElementById('keyboard-layouts').textContent);
 
     // ISO keyboard, widths in key units (15 per row). Keys without a layout entry are modifiers or blanks.
     var ROWS = [
@@ -21,16 +15,38 @@
         [['CAPS', 1.75], ['AC01', 1], ['AC02', 1], ['AC03', 1], ['AC04', 1], ['AC05', 1], ['AC06', 1], ['AC07', 1], ['AC08', 1], ['AC09', 1], ['AC10', 1], ['AC11', 1], ['BKSL', 1]],
         [['LFSH', 1.25], ['LSGT', 1], ['AB01', 1], ['AB02', 1], ['AB03', 1], ['AB04', 1], ['AB05', 1], ['AB06', 1], ['AB07', 1], ['AB08', 1], ['AB09', 1], ['AB10', 1], ['RTSH', 2.75]]
     ];
-    // US keyboards are ANSI: no key next to left Shift, long Enter on the home row.
+    // ANSI keyboards have no key next to left Shift, long Enter on the home row.
     var ROWS_ANSI = [
         ROWS[0],
         [['TAB', 1.5]].concat(ROWS[1].slice(1, 13), [['BKSL', 1.5]]),
         [['CAPS', 1.75]].concat(ROWS[2].slice(1, 12), [['RTRN', 2.25]]),
         [['LFSH', 2.25]].concat(ROWS[3].slice(2, 12), [['RTSH', 2.75]])
     ];
+    var ROWS_JIS = {
+        pc: [
+            [['HZTG', 1]].concat(ROWS[0].slice(1, 13), [['AE13', 1], ['BKSP', 1]]),
+            ROWS[1],
+            ROWS[2],
+            [['LFSH', 2.25]].concat(ROWS[3].slice(2, 12), [['AB11', 1], ['RTSH', 1.75]])
+        ],
+        mac: [
+            ROWS[0].slice(1, 13).concat([['AE13', 1], ['BKSP', 2]]),
+            ROWS[1],
+            ROWS[2],
+            [['LFSH', 1.75]].concat(ROWS[3].slice(2, 12), [['AB11', 1], ['RTSH', 2.25]])
+        ]
+    };
     var BOTTOM = {
         pc: [['LCTL', 1.5], ['LWIN', 1.25], ['LALT', 1.25], ['SPCE', 5.75], ['RALT', 1.25], ['RWIN', 1.25], ['MENU', 1.25], ['RCTL', 1.5]],
         mac: [['LCTL', 1.5], ['LALT', 1.5], ['LWIN', 1.75], ['SPCE', 6.5], ['RWIN', 1.75], ['RALT', 1.5], ['RCTL', 0.5]]
+    };
+    var BOTTOM_JIS = {
+        pc: [['LCTL', 1.5], ['LWIN', 1.25], ['LALT', 1.25], ['NFER', 1.25], ['SPCE', 4], ['XFER', 1.25], ['HKTG', 1.25], ['RALT', 1.5], ['RCTL', 1.75]],
+        mac: [['JCAP', 1], ['LALT', 1], ['LWIN', 1.25], ['NFER', 1.25], ['SPCE', 4.5], ['XFER', 1.25], ['RWIN', 1.25], ['RALT', 1.25], ['RCTL', 2.25]]
+    };
+    var JIS_LABELS = {
+        pc: {HZTG: '半角', NFER: '無変換', XFER: '変換', HKTG: 'かな'},
+        mac: {CAPS: 'Ctrl', JCAP: '⇪', NFER: '英数', XFER: 'かな', RALT: ''}
     };
     var MOD_LABELS = {
         pc: {BKSP: '⌫', TAB: '⇥', RTRN: '↵', CAPS: '⇪', LFSH: '⇧', RTSH: '⇧', LCTL: 'Ctrl', LWIN: '⊞', LALT: 'Alt', SPCE: '', RALT: 'AltGr', RWIN: '⊞', MENU: '☰', RCTL: 'Ctrl'},
@@ -52,9 +68,8 @@
     var T = JSON.parse(root.getAttribute('data-i18n'));
     var form = {
         local: document.getElementById('kb-local'),
-        computer: document.getElementById('kb-computer'),
         remote: document.getElementById('kb-remote'),
-        text: document.getElementById('password') // the step 1 password is the text to type
+        text: document.getElementById('kb-helper-text') // desired output on the target keyboard
     };
     var board = document.getElementById('kb-board');
     var steps = document.getElementById('kb-steps');
@@ -62,63 +77,115 @@
     var selected = -1; // character whose keys are shown, -1: none
     var revealAll = false; // eye button: every character and its keys shown
 
-    function store(key, value) {
-        try { localStorage.setItem('kb-' + key, value); } catch (e) { /* storage unavailable */ }
-    }
-    function stored(key) {
-        try { return localStorage.getItem('kb-' + key); } catch (e) { return null; }
-    }
-
     function plain(symbol) {
         return symbol && symbol.charAt(0) === '*' && symbol.length > 1 ? symbol.slice(1) : symbol;
     }
     function isDead(symbol) {
         return !!symbol && symbol.charAt(0) === '*' && symbol.length > 1;
     }
+    function hasAltGr(layout) {
+        return Object.values(layout.keys).some(function (levels) { return levels[2] || levels[3]; });
+    }
     function isLetter(levels) {
         return levels && levels[0] && levels[1] && levels[0] !== levels[1] && levels[0].toUpperCase() === levels[1];
     }
 
     function localLayout() {
-        return LAYOUTS[form.local.value === 'us' ? 'us' : form.local.value + '-' + form.computer.value];
-    }
-    function isAnsi() {
-        return form.local.value === 'us';
+        return layouts[form.local.value];
     }
     function remoteLayout() {
-        return LAYOUTS[form.remote.value];
+        return layouts[form.remote.value];
     }
 
-    /** Key and level that give the character on the remote layout; a dead key only if nothing else does. */
-    function findKey(ch) {
-        var layout = remoteLayout(), best = null;
-        if (ch === ' ') {
-            return {key: 'SPCE', level: 0};
-        }
-        Object.keys(layout).forEach(function (key) {
-            if (isAnsi() && key === 'LSGT') {
-                return; // no such key on a US keyboard
-            }
-            (layout[key] || []).forEach(function (symbol, level) {
-                if (plain(symbol) !== ch) {
-                    return;
-                }
-                var hit = {key: key, level: level, dead: isDead(symbol)};
-                if (!best || (best.dead && !hit.dead) || (best.dead === hit.dead && level < best.level)) {
-                    best = hit;
-                }
+    var strokeIndexes = new WeakMap();
+
+    function indexStrokes(layout) {
+        if (strokeIndexes.has(layout)) return strokeIndexes.get(layout);
+        var symbols = new Map(), composed = new Map();
+        Object.keys(layout.keys).forEach(function (key) {
+            layout.keys[key].forEach(function (symbol, level) {
+                if (!symbol) return;
+                if (!symbols.has(symbol)) symbols.set(symbol, []);
+                symbols.get(symbol).push({key: key, level: level});
             });
         });
-        return best;
+        symbols.forEach(function (strokes) {
+            strokes.sort(function (a, b) { return a.level - b.level; });
+        });
+        symbols.set(' ', [{key: 'SPCE', level: 0}]);
+        Object.keys(layout.compositions).forEach(function (sequence) {
+            var output = layout.compositions[sequence];
+            var parts = Array.from(sequence);
+            var first = symbols.get('*' + parts[0]) || [];
+            var second = symbols.get(parts[1]) || [];
+            if (!composed.has(output)) composed.set(output, []);
+            first.forEach(function (start) {
+                second.forEach(function (end) { composed.get(output).push([start, end]); });
+            });
+        });
+        var index = {symbols: symbols, composed: composed};
+        strokeIndexes.set(layout, index);
+        return index;
+    }
+
+    function outputForStroke(layout, stroke) {
+        if (stroke.key === 'SPCE') return ' ';
+        var levels = layout.keys[stroke.key];
+        return levels && levels[stroke.level];
+    }
+
+    function replay(layout, strokes) {
+        var first = outputForStroke(layout, strokes[0]);
+        if (!first) return null;
+        if (strokes.length === 1) return isDead(first) ? null : first;
+        var second = outputForStroke(layout, strokes[1]);
+        if (!second || isDead(second)) return null;
+        if (!isDead(first)) return first + second;
+        var sequence = plain(first) + second;
+        return Object.prototype.hasOwnProperty.call(layout.compositions, sequence) ? layout.compositions[sequence] : null;
+    }
+
+    function sequencesFor(layout, character) {
+        var index = indexStrokes(layout);
+        var direct = index.symbols.get(character) || [];
+        return direct.map(function (stroke) { return [stroke]; }).concat(index.composed.get(character) || []);
+    }
+
+    function convertCharacter(from, to, character) {
+        var sequences = sequencesFor(from, character);
+        for (var i = 0; i < sequences.length; i++) {
+            var result = replay(to, sequences[i]);
+            if (result !== null) return result;
+        }
+        return null;
+    }
+
+    window.TypeMundoKeyboards = {layouts: layouts, convertCharacter: convertCharacter, isDead: isDead, plain: plain};
+
+    function findKey(ch) {
+        if (ch === ' ') return [{key: 'SPCE', level: 0}];
+        if (ch === '\n' || ch === '\r') return [{key: 'RTRN', level: 0}];
+        if (ch === '\t') return [{key: 'TAB', level: 0}];
+        var source = localLayout();
+        var available = sequencesFor(remoteLayout(), ch).filter(function (strokes) {
+            return strokes.every(function (stroke) { return stroke.key === 'SPCE' || source.keys[stroke.key]; });
+        });
+        return available.find(function (strokes) { return replay(source, strokes) === ch; }) || available[0];
     }
     function findKeypad(ch) {
         return Object.keys(KEYPAD_CHARS).filter(function (key) { return KEYPAD_CHARS[key] === ch; })[0] || null;
     }
 
     function keyName(key) {
-        var levels = localLayout()[key];
+        var levels = localLayout().keys[key];
         if (key === 'SPCE') {
             return T.space;
+        }
+        if (key === 'RTRN') {
+            return T.enter;
+        }
+        if (key === 'TAB') {
+            return T.tab;
         }
         if (isLetter(levels)) {
             return levels[1];
@@ -126,8 +193,12 @@
         return [levels[1], levels[0]].filter(Boolean).map(plain).join(' ');
     }
     function modifier(level) {
-        var altgr = T['altgr-' + form.local.value + '-' + form.computer.value] || T['altgr-' + form.computer.value];
-        return level === 1 ? T.shift : (level === 2 ? altgr : '');
+        var source = localLayout();
+        var alt = T['altgr-' + source.platform];
+        if (source.platform === 'mac' && source.geometry === 'JIS') alt = '⌥';
+        if (source.platform === 'pc' && !hasAltGr(source)) alt = T['altgr-us-pc'];
+        if (level === 3) return T.shift + ' + ' + alt;
+        return level === 1 ? T.shift : alt;
     }
 
     function kbd(text) {
@@ -137,7 +208,7 @@
     }
 
     function renderSteps() {
-        var chars = Array.from(form.text.value).slice(0, 128);
+        var chars = Array.from(form.text.value).slice(0, 500);
         steps.textContent = '';
         document.getElementById('kb-empty').hidden = chars.length > 0;
         if (selected >= chars.length) {
@@ -150,7 +221,7 @@
             var button = document.createElement('button');
             button.type = 'button';
             button.className = 'kb-char' + (i === selected ? ' active' : '');
-            button.textContent = shown ? (ch === ' ' ? '␣' : ch) : '•';
+            button.textContent = shown ? (ch === ' ' ? '␣' : (ch === '\n' || ch === '\r' ? '↵' : (ch === '\t' ? '⇥' : ch))) : '•';
             button.setAttribute('aria-pressed', i === selected ? 'true' : 'false');
             button.setAttribute('aria-label', (i + 1) + ' / ' + chars.length);
             // one character at a time: a click shows it and hides the others, a second click hides it
@@ -170,15 +241,14 @@
                 combo.className += ' kb-missing';
                 combo.textContent = T.missing;
             } else if (found) {
-                if (found.level) {
-                    combo.appendChild(kbd(modifier(found.level)));
-                    combo.appendChild(document.createTextNode(' + '));
-                }
-                combo.appendChild(kbd(keyName(found.key)));
-                if (found.dead) {
-                    combo.appendChild(document.createTextNode(' ' + T.then + ' '));
-                    combo.appendChild(kbd(T.space));
-                }
+                found.forEach(function (stroke, index) {
+                    if (index) combo.appendChild(document.createTextNode(' ' + T.then + ' '));
+                    if (stroke.level) {
+                        combo.appendChild(kbd(modifier(stroke.level)));
+                        combo.appendChild(document.createTextNode(' + '));
+                    }
+                    combo.appendChild(kbd(keyName(stroke.key)));
+                });
             }
             if (pad && shown) {
                 var alt = combo.appendChild(document.createElement('span'));
@@ -209,7 +279,7 @@
 
     // step by step: previous / next character, buttons or arrow keys
     function move(delta) {
-        var count = Array.from(form.text.value).slice(0, 128).length;
+        var count = Array.from(form.text.value).slice(0, 500).length;
         selected = Math.min(count - 1, Math.max(0, selected + delta));
         renderSteps();
         var active = steps.querySelector('.kb-char.active');
@@ -235,7 +305,7 @@
         }
     }
 
-    function cap(key, width, rows) {
+    function cap(key, width, rows, altGr) {
         var el = document.createElement('div');
         el.className = 'kb-key';
         el.dataset.key = key;
@@ -243,14 +313,18 @@
         if (rows) {
             el.style.gridRow = 'span ' + rows;
         }
-        var local = localLayout()[key], remote = remoteLayout()[key];
+        var source = localLayout(), local = source.keys[key], remote = remoteLayout().keys[key];
         if (local === undefined) {
             el.classList.add('kb-mod');
-            el.textContent = key === 'RALT' && isAnsi() && form.computer.value === 'pc' ? 'Alt' : MOD_LABELS[form.computer.value][key] || '';
+            var mods = source.geometry === 'JIS' ? JIS_LABELS[source.platform] : {};
+            var defaultLabel = key === 'RALT' && source.platform === 'pc' && !altGr ? 'Alt' : MOD_LABELS[source.platform][key];
+            el.textContent = mods[key] === undefined ? defaultLabel || '' : mods[key];
             return el;
         }
         var letter = isLetter(local);
         var labels = letter ? [local[1], null] : [plain(local[0]), plain(local[1])];
+        var latin = layouts['us-pc'].keys[key];
+        if (source.latinLegends && letter && latin && /^[A-Z]$/.test(latin[1])) labels[1] = latin[1];
         var results = remote ? (isLetter(remote) ? [remote[1], null] : [plain(remote[0]), plain(remote[1])]) : ['?', null];
         label(el, 'kb-l1', labels[0]);
         label(el, 'kb-l2', labels[1]);
@@ -260,11 +334,18 @@
     }
 
     function renderBoard() {
-        var computer = form.computer.value, main = document.createElement('div'), pad = document.createElement('div');
+        var source = localLayout(), computer = source.platform, main = document.createElement('div'), pad = document.createElement('div');
         board.textContent = '';
         main.className = 'kb-main';
-        (isAnsi() ? ROWS_ANSI : ROWS).concat([BOTTOM[computer]]).forEach(function (row) {
-            row.forEach(function (k) { main.appendChild(cap(k[0], k[1], k[2])); });
+        var rows = source.geometry === 'ANSI' ? ROWS_ANSI : ROWS;
+        var bottom = BOTTOM[computer];
+        if (source.geometry === 'JIS') {
+            rows = ROWS_JIS[computer];
+            bottom = BOTTOM_JIS[computer];
+        }
+        var altGr = hasAltGr(source);
+        rows.concat([bottom]).forEach(function (row) {
+            row.forEach(function (k) { main.appendChild(cap(k[0], k[1], k[2], altGr)); });
         });
         pad.className = 'kb-pad';
         KEYPAD[computer].forEach(function (k) {
@@ -295,53 +376,26 @@
                 el.classList.add('kb-hit');
             }
         };
-        if (found) {
-            mark(found.key);
-            if (found.level === 1) {
+        (found || []).forEach(function (stroke) {
+            mark(stroke.key);
+            if (stroke.level & 1) {
                 mark('LFSH');
                 mark('RTSH');
             }
-            if (found.level === 2) {
-                mark('RALT');
+            if (stroke.level & 2) {
+                var source = localLayout();
+                mark(source.platform === 'mac' && source.geometry === 'JIS' ? 'LALT' : 'RALT');
             }
-            if (found.dead) {
-                mark('SPCE');
-            }
-        }
+        });
         if (pad) {
             mark(pad);
         }
     }
 
-    // my keyboard follows the page language, the terminal is the other layout; PC or Mac is remembered
-    function pairRemote() {
-        form.remote.value = form.local.value === 'us' ? 'fr-pc' : 'us';
-    }
-    form.local.value = document.documentElement.lang === 'fr' ? 'fr' : 'us';
-    pairRemote();
-    var computer = stored('computer');
-    // system of the visitor (Client Hints when available, older properties otherwise); a saved choice wins
-    var platform = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent;
-    form.computer.value = computer === 'pc' || computer === 'mac' ? computer : (/mac/i.test(platform) ? 'mac' : 'pc');
-    var localTouched = false;
-    form.local.addEventListener('change', function () { localTouched = true; pairRemote(); renderBoard(); });
-
-    // actual layout when the browser exposes it (Chrome, Edge): AZERTY or US-style QWERTY, otherwise page language
-    if (navigator.keyboard && navigator.keyboard.getLayoutMap) {
-        navigator.keyboard.getLayoutMap().then(function (map) {
-            var keys = ['KeyQ', 'KeyW', 'KeyY', 'Semicolon'].map(function (code) { return map.get(code); }).join('');
-            var detected = keys === 'azym' ? 'fr' : (keys === 'qwy;' ? 'us' : null);
-            if (detected && !localTouched && detected !== form.local.value) {
-                form.local.value = detected;
-                pairRemote();
-                renderBoard();
-            }
-        }).catch(function () { /* not allowed here: keep the page language */ });
-    }
+    form.local.addEventListener('change', renderBoard);
     form.remote.addEventListener('change', renderBoard);
-    form.computer.addEventListener('change', function () { store('computer', form.computer.value); renderBoard(); });
     form.text.addEventListener('input', function () {
-        selected = revealAll ? Array.from(form.text.value).length - 1 : -1;
+        selected = revealAll ? Array.from(form.text.value).slice(0, 500).length - 1 : -1;
         renderSteps();
     });
     form.text.addEventListener('reveal', function (e) {
@@ -349,5 +403,5 @@
         selected = -1;
         renderSteps();
     });
-    renderBoard();
+    window.TypeMundoKeyboards.render = renderBoard;
 }());
