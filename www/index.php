@@ -149,7 +149,7 @@ $ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' :
     <div class="cover-container d-flex h-100 p-3 mx-auto flex-column">
         <header class="masthead mb-auto">
             <div class="inner">
-                <a class="masthead-brand" href="/" aria-label="TypeMundo">TypeMundo</a>
+                <a class="masthead-brand" href="/<?php echo $lang ?>/" aria-label="TypeMundo">Type<span>Mundo</span></a>
                 <nav class="lang-menu" aria-label="<?php echo $locale[$lang]['lang-label'] ?>">
                     <details>
                         <summary><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.7 3.8 5.7 3.8 9s-1.3 6.3-3.8 9c-2.5-2.7-3.8-5.7-3.8-9S9.5 5.7 12 3Z"/></svg><span><?php echo $languages[$lang]['name'] ?></span></summary>
@@ -164,8 +164,15 @@ $ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' :
         </header>
 
         <main role="main" class="inner cover">
-            <h1 class="cover-heading"><?php echo $locale[$lang]['cover-heading'] ?></h1>
-            <p class="lead"><?php echo $locale[$lang]['lead'] ?></p>
+            <div class="hero">
+                <h1 class="cover-heading"><?php echo $locale[$lang]['hero-title'] ?> <small><?php echo $locale[$lang]['hero-layouts'] ?></small></h1>
+                <p class="lead"><?php echo $locale[$lang]['lead'] ?></p>
+                <ul class="hero-keys" aria-hidden="true">
+                    <?php foreach ($locale[$lang]['hero-keys'] as $key) : ?>
+                    <li><?php echo htmlspecialchars($key[0]) ?><i><?php echo htmlspecialchars($key[1]) ?></i></li>
+                    <?php endforeach ?>
+                </ul>
+            </div>
 
             <section class="step text-left">
                 <div class="mode-switch" role="tablist" aria-label="<?php echo $locale[$lang]['mode-label'] ?>">
