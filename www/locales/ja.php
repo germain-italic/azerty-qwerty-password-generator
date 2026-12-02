@@ -101,6 +101,8 @@ return array(
     'no-keypad' => 'テンキーなし',
     'colon' => '：',
     'no-ambiguous' => '紛らわしい文字を除く（I l 1、O o 0）',
+    'strength' => array('弱い', '普通', '強い', 'とても強い'),
+    'bits' => '約 %d ビット',
     'source-code' => 'ソースコード',
     'kb-js' => array(
         'shift' => 'Shift',

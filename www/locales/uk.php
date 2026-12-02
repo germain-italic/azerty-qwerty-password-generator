@@ -104,6 +104,8 @@ return array(
     ),
     'no-keypad' => 'Без цифрового блоку',
     'no-ambiguous' => 'Без схожих символів (I l 1, O o 0)',
+    'strength' => array('Слабкий', 'Середній', 'Надійний', 'Дуже надійний'),
+    'bits' => '≈ %d біт',
     'source-code' => 'Вихідний код',
     'kb-js' => array(
         'shift' => 'Shift',

@@ -104,6 +104,8 @@ return array(
     ),
     'no-keypad' => 'Kein Ziffernblock',
     'no-ambiguous' => 'Keine verwechselbaren Zeichen (I l 1, O o 0)',
+    'strength' => array('Schwach', 'Mittel', 'Stark', 'Sehr stark'),
+    'bits' => '≈ %d Bit',
     'source-code' => 'Quellcode',
     'kb-js' => array(
         'shift' => 'Umschalt',
