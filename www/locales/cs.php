@@ -103,6 +103,7 @@ return array(
         ),
     ),
     'no-keypad' => 'Bez numerické klávesnice',
+    'no-ambiguous' => 'Bez zaměnitelných znaků (I l 1, O o 0)',
     'source-code' => 'Zdrojový kód',
     'kb-js' => array(
         'shift' => 'Shift',

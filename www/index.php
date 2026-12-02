@@ -232,6 +232,7 @@ $ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' :
                             <label class="form-check"><input type="checkbox" id="include-signs" checked> <?php echo $locale[$lang]['specials'] ?></label>
                             <label class="form-check"><input type="checkbox" id="compatible-only" checked> <?php echo $locale[$lang]['compatible-only'] ?></label>
                             <label class="form-check"><input type="checkbox" id="no-keypad"> <?php echo $locale[$lang]['no-keypad'] ?></label>
+                            <label class="form-check"><input type="checkbox" id="no-ambiguous"> <?php echo $locale[$lang]['no-ambiguous'] ?></label>
                         </div>
                         <p class="small-note"><span id="alphabet-info" aria-live="polite"></span><br><code id="alphabet-characters"></code></p>
                     </div>

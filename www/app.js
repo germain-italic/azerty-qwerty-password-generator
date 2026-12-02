@@ -42,6 +42,7 @@
                 signs: value.signs !== false,
                 compatibleOnly: value.compatibleOnly !== false,
                 noKeypad: value.noKeypad === true,
+                noAmbiguous: value.noAmbiguous === true,
                 keyboardChosen: value.keyboardChosen === true
             };
         } catch (error) {
@@ -61,6 +62,7 @@
                 signs: document.getElementById('include-signs').checked,
                 compatibleOnly: document.getElementById('compatible-only').checked,
                 noKeypad: document.getElementById('no-keypad').checked,
+                noAmbiguous: document.getElementById('no-ambiguous').checked,
                 keyboardChosen: keyboardChoiceChanged
             }));
         } catch (error) {
@@ -139,6 +141,8 @@
     function updateAlphabet() {
         var compatibleOnly = document.getElementById('compatible-only').checked;
         var alphabet = compatibleOnly ? compatibleAlphabet() : allPrintableCharacters();
+        // characters easy to confuse when read: I l 1 |, O o 0
+        if (document.getElementById('no-ambiguous').checked) alphabet = alphabet.replace(/[Il1|Oo0]/g, '');
         var requested = [
             {id: 'include-letters', label: T.letters, pool: alphabet.replace(/[^a-z]/gi, '')},
             {id: 'include-numbers', label: T.numbers, pool: alphabet.replace(/[^0-9]/g, '')},
@@ -276,7 +280,7 @@
             savePreferences();
         });
     });
-    ['include-letters', 'include-numbers', 'include-signs', 'compatible-only', 'no-keypad'].forEach(function (id) {
+    ['include-letters', 'include-numbers', 'include-signs', 'compatible-only', 'no-keypad', 'no-ambiguous'].forEach(function (id) {
         document.getElementById(id).addEventListener('change', function () {
             updateAlphabet();
             if (mode === 'generate') generatePassword();
@@ -371,6 +375,7 @@
         document.getElementById('include-signs').checked = preferences.signs;
         document.getElementById('compatible-only').checked = preferences.compatibleOnly;
         document.getElementById('no-keypad').checked = preferences.noKeypad;
+        document.getElementById('no-ambiguous').checked = preferences.noAmbiguous;
         keyboardChoiceChanged = preferences.keyboardChosen;
     }
     keyboards.render();

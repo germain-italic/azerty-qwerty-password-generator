@@ -100,6 +100,7 @@ return array(
     ),
     'no-keypad' => 'テンキーなし',
     'colon' => '：',
+    'no-ambiguous' => '紛らわしい文字を除く（I l 1、O o 0）',
     'source-code' => 'ソースコード',
     'kb-js' => array(
         'shift' => 'Shift',
