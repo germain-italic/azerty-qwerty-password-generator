@@ -36,3 +36,11 @@ The layout list is intentionally limited to the layouts currently present in `ww
 
 To rebuild the catalogue, extract the CLDR archive and run `python3 tools/import-keyboard-layouts.py /path/to/extracted/keyboards`.
 - Earlier password generator inspired by Hugh Lashbrooke and Jmini's common-key list
+
+## License
+
+[PolyForm Noncommercial 1.0.0](LICENSE.md) — Copyright Italic ([www.italic.fr](https://www.italic.fr)).
+
+- Free for personal, research, educational and other noncommercial use; commercial use is not allowed.
+- Any copy or reuse must keep the `Required Notice: Copyright Italic (https://www.italic.fr)` line and the license terms.
+- The CLDR keyboard data and Bootstrap keep their own licenses (see `LICENSE.md`).
