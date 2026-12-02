@@ -103,6 +103,7 @@ return array(
         ),
     ),
     'no-keypad' => 'Kein Ziffernblock',
+    'no-ambiguous' => 'Keine verwechselbaren Zeichen (I l 1, O o 0)',
     'source-code' => 'Quellcode',
     'kb-js' => array(
         'shift' => 'Umschalt',

@@ -104,6 +104,7 @@ return array(
     ),
     'no-keypad' => 'No numeric keypad',
     'colon' => ': ',
+    'no-ambiguous' => 'No look-alike characters (I l 1, O o 0)',
     'source-code' => 'Source code',
     'kb-js' => array(
         'shift' => 'Shift',

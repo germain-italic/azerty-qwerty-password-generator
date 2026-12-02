@@ -103,6 +103,7 @@ return array(
         ),
     ),
     'no-keypad' => 'Ei numeronäppäimistöä',
+    'no-ambiguous' => 'Ei sekoittuvia merkkejä (I l 1, O o 0)',
     'source-code' => 'Lähdekoodi',
     'kb-js' => array(
         'shift' => 'Vaihto',

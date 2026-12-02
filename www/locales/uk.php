@@ -103,6 +103,7 @@ return array(
         ),
     ),
     'no-keypad' => 'Без цифрового блоку',
+    'no-ambiguous' => 'Без схожих символів (I l 1, O o 0)',
     'source-code' => 'Вихідний код',
     'kb-js' => array(
         'shift' => 'Shift',

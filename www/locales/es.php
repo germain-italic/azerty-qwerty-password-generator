@@ -103,6 +103,7 @@ return array(
         ),
     ),
     'no-keypad' => 'Sin teclado numérico',
+    'no-ambiguous' => 'Sin caracteres ambiguos (I l 1, O o 0)',
     'source-code' => 'Código fuente',
     'kb-js' => array(
         'shift' => 'Mayús',

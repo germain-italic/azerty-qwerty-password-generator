@@ -104,6 +104,7 @@ return array(
     ),
     'no-keypad' => 'Pas de pavé numérique',
     'colon' => ' : ',
+    'no-ambiguous' => 'Sans caractères ambigus (I l 1, O o 0)',
     'source-code' => 'Code source',
     'kb-js' => array(
         'shift' => 'Maj',
