@@ -340,8 +340,58 @@ body {
 .mastfoot a { color: #fff; }
 .mastfoot a span:last-child { text-decoration: underline; }
 
-.cover-heading { font-size: clamp(1.7rem, 6vw, 2.6rem); font-weight: 600; }
-.cover .lead { font-size: clamp(1rem, 3.6vw, 1.2rem); max-width: 36rem; margin-left: auto; margin-right: auto; }
 .mastfoot { flex-wrap: wrap; }
 .mastfoot > * { white-space: nowrap; }
 @media (max-width: 36em) { .mastfoot > [aria-hidden="true"] { display: none; } }
+
+/* header in the style of the share images */
+body { background: #333 radial-gradient(ellipse at 50% 0, #3d3d3d 0, #2a2a2a 70%) fixed; }
+.masthead-brand span { color: #ffd54f; }
+.hero {
+  max-width: calc(clamp(1.1rem, 4.6vw, 2.5rem) * 20 + 4rem);
+  margin: 1.5rem auto 2.5rem;
+  text-align: left;
+}
+.hero .cover-heading {
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.2rem, 8vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -.02em;
+}
+.hero .cover-heading small {
+  display: block;
+  margin-top: .6rem;
+  color: #ffd54f;
+  font-size: clamp(1rem, 3.6vw, 1.9rem);
+  font-weight: 700;
+  letter-spacing: 0;
+}
+.hero .lead {
+  max-width: 40rem;
+  margin: 0 0 1.5rem;
+  color: rgba(255, 255, 255, .78);
+  font-size: clamp(1rem, 2.6vw, 1.2rem);
+}
+.hero-keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.hero-keys li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: .35rem;
+  min-width: 3.4rem;
+  justify-content: center;
+  padding: .45rem .8rem;
+  border-radius: .5rem;
+  background: #555;
+  box-shadow: 0 .2rem 0 #222;
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+.hero-keys i { color: #ffd54f; font-style: normal; font-size: .85rem; }
