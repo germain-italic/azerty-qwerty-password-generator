@@ -75,22 +75,32 @@ return array(
     'faq-title' => 'Questions fréquentes',
     'faq' => array(
         array(
+            'Quels caractères sont identiques en AZERTY et en QWERTY ?',
+            'Sur un PC : toutes les lettres sauf A, M, Q, W et Z, les signes + et =, et le pavé numérique (chiffres et / * - +). Les chiffres de la rangée du haut demandent Maj en AZERTY : passez par le pavé numérique. Sur un Mac AZERTY, aucun signe du bloc principal n’est commun avec le QWERTY.',
+        ),
+        array(
+            'Où sont @ et # en AZERTY ?',
+            'En AZERTY France : @ avec AltGr + à, # avec AltGr + " (touche 3), € avec AltGr + E. Sur un QWERTY US : @ avec Maj + 2, # avec Maj + 3.',
+        ),
+        array(
+            'AZERTY belge, clavier suisse, canadien : quelles différences ?',
+            'Le belge garde les lettres du français, mais ses signes sont placés autrement (@ avec AltGr + é) et aucun n’est commun avec le QWERTY US hors pavé numérique. Le suisse romand est un QWERTZ : Y et Z inversés, chiffres en accès direct. Le canadien multilingue a les lettres et les chiffres du QWERTY US.',
+        ),
+        array(
+            'Pourquoi mon mot de passe est refusé sur une console distante ?',
+            'La console traduit les touches selon sa propre disposition, souvent QWERTY US. Un mot de passe tapé en AZERTY arrive donc modifié : A devient Q, les chiffres deviennent des signes. Tapez les touches indiquées ici, ou utilisez un mot de passe compatible.',
+        ),
+        array(
             'Quelles dispositions de clavier sont prises en charge ?',
             'Anglais US et UK, français (France, Belgique, Suisse, Canada multilingue), allemand, suisse allemand, espagnol, italien, tchèque, finnois, russe, ukrainien et japonais (JIS), chacune en version PC et Mac.',
         ),
         array(
-            'Quels caractères sont identiques en AZERTY et en QWERTY ?',
-            'Sur un PC : les lettres sauf A, Q, W, Z et M, le signe = et les signes du pavé numérique / * - +. Les chiffres du haut demandent Maj en AZERTY ; ceux du pavé numérique sont identiques.',
-        ),
-        array(
-            'Pourquoi mon mot de passe est refusé sur une console distante ?',
-            'La console traduit les touches selon sa propre disposition, souvent QWERTY US. Un mot de passe tapé en AZERTY arrive donc modifié. Tapez les touches indiquées ici, ou utilisez un mot de passe compatible.',
-        ),
-        array(
-            'Mes données sont-elles envoyées ?',
-            'Non. La conversion et la génération se font dans votre navigateur ; le serveur ne reçoit ni texte ni mot de passe.',
+            'Mes données sont-elles envoyées ?',
+            'Non. La conversion et la génération se font dans votre navigateur ; le serveur ne reçoit ni texte ni mot de passe.',
         ),
     ),
+    'no-keypad' => 'Pas de pavé numérique',
+    'colon' => ' : ',
     'source-code' => 'Code source',
     'kb-js' => array(
         'shift' => 'Maj',

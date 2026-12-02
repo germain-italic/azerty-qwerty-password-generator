@@ -41,6 +41,7 @@
                 numbers: value.numbers !== false,
                 signs: value.signs !== false,
                 compatibleOnly: value.compatibleOnly !== false,
+                noKeypad: value.noKeypad === true,
                 keyboardChosen: value.keyboardChosen === true
             };
         } catch (error) {
@@ -59,6 +60,7 @@
                 numbers: document.getElementById('include-numbers').checked,
                 signs: document.getElementById('include-signs').checked,
                 compatibleOnly: document.getElementById('compatible-only').checked,
+                noKeypad: document.getElementById('no-keypad').checked,
                 keyboardChosen: keyboardChoiceChanged
             }));
         } catch (error) {
@@ -101,6 +103,10 @@
                 }
             });
         });
+        // digits and / * - + of the numeric keypad are the same on every layout
+        if (!document.getElementById('no-keypad').checked) {
+            '0123456789/*-+'.split('').forEach(function (symbol) { chars[symbol] = true; });
+        }
         return Object.keys(chars).sort().join('');
     }
 
@@ -143,7 +149,7 @@
         var selected = available.map(function (group) { return group.pool; }).join('').split('').sort().join('');
         var groups = available.map(function (group) { return group.label; });
         var summary = selected.length
-            ? (compatibleOnly ? T.alphabet : T.alphabetAll) + ': ' + selected.length + ' (' + groups.join(', ') + ')'
+            ? (compatibleOnly ? T.alphabet : T.alphabetAll) + T.colon + selected.length + ' (' + groups.join(', ') + ')'
             : T.noAlphabet;
         if (unavailable.length) {
             summary += ' ' + T.unavailableGroups.replace('%s', unavailable.map(function (group) { return group.label; }).join(', '));
@@ -270,7 +276,7 @@
             savePreferences();
         });
     });
-    ['include-letters', 'include-numbers', 'include-signs', 'compatible-only'].forEach(function (id) {
+    ['include-letters', 'include-numbers', 'include-signs', 'compatible-only', 'no-keypad'].forEach(function (id) {
         document.getElementById(id).addEventListener('change', function () {
             updateAlphabet();
             if (mode === 'generate') generatePassword();
@@ -364,6 +370,7 @@
         document.getElementById('include-numbers').checked = preferences.numbers;
         document.getElementById('include-signs').checked = preferences.signs;
         document.getElementById('compatible-only').checked = preferences.compatibleOnly;
+        document.getElementById('no-keypad').checked = preferences.noKeypad;
         keyboardChoiceChanged = preferences.keyboardChosen;
     }
     keyboards.render();

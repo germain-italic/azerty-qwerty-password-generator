@@ -75,22 +75,32 @@ return array(
     'faq-title' => 'Frequently asked questions',
     'faq' => array(
         array(
-            'Which keyboard layouts are supported?',
-            'English (US, UK), French (France, Belgium, Switzerland, Canadian multilingual), German, Swiss German, Spanish, Italian, Czech, Finnish, Russian, Ukrainian and Japanese (JIS), each in PC and Mac versions.',
+            'Which characters are the same on US and UK QWERTY?',
+            'Letters and digits are the same. The differences are in the signs: on a UK keyboard Shift + 2 gives " and Shift + \' gives @ (the reverse of US), Shift + 3 gives £, # has its own key next to Enter and \\ sits next to the left Shift.',
         ),
         array(
             'Which characters are the same on AZERTY and QWERTY?',
-            'On a PC: letters except A, Q, W, Z and M, the = sign and the keypad signs / * - +. Top-row digits need Shift on AZERTY; keypad digits are the same.',
+            'On a PC: every letter except A, M, Q, W and Z, the + and = signs, and the numeric keypad (digits and / * - +). Top-row digits need Shift on AZERTY, so use the keypad. A Mac AZERTY shares no sign of the main block with QWERTY.',
+        ),
+        array(
+            'What changes between QWERTZ and QWERTY?',
+            'On German, Swiss and Czech QWERTZ keyboards Y and Z are swapped. German @ is AltGr + Q; Czech puts accented letters (ě š č ř ž ý á í é) on the top row, so its digits need Shift.',
         ),
         array(
             'Why is my password rejected on a remote console?',
             'The console translates keys with its own layout, often US QWERTY, so a password typed on another layout arrives changed. Press the keys shown here, or use a compatible password.',
         ),
         array(
+            'Which keyboard layouts are supported?',
+            'English (US, UK), French (France, Belgium, Switzerland, Canadian multilingual), German, Swiss German, Spanish, Italian, Czech, Finnish, Russian, Ukrainian and Japanese (JIS), each in PC and Mac versions.',
+        ),
+        array(
             'Is my data sent anywhere?',
             'No. Conversion and generation run in your browser; the server receives neither text nor passwords.',
         ),
     ),
+    'no-keypad' => 'No numeric keypad',
+    'colon' => ': ',
     'source-code' => 'Source code',
     'kb-js' => array(
         'shift' => 'Shift',
