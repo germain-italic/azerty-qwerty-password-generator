@@ -210,7 +210,7 @@ $ogImage = is_file(__DIR__ . '/og-' . $lang . '.png') ? 'og-' . $lang . '.png' :
                                 <?php keyboardOptions($keyboardLayouts, $lang, $languages[$lang]['local']); ?>
                             </select>
                         </div>
-                        <span class="pair-arrow" aria-hidden="true">→</span>
+                        <span class="pair-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
                         <div class="pair-target">
                             <label for="kb-remote"><?php echo $locale[$lang]['target-short'] ?></label>
                             <select id="kb-remote" class="form-control" aria-label="<?php echo $locale[$lang]['kb-remote'] ?>">

@@ -308,7 +308,7 @@ body {
 #pair-controls {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
-  align-items: center;
+  align-items: end;
   gap: .55rem;
   margin: .9rem 0;
   font-size: .88rem;
@@ -325,7 +325,8 @@ body {
 .pair-target > label { white-space: nowrap; margin: 0; }
 .pair-source .form-control,
 .pair-target .form-control { min-width: 0; height: 2.4rem; padding: .25rem .4rem; font-size: .85rem; }
-.pair-arrow { color: #ffd54f; font-size: 1.25rem; font-weight: 700; }
+.pair-arrow { display: flex; align-items: center; justify-content: center; width: 1.6rem; height: 2.4rem; color: #ffd54f; }
+.pair-arrow svg { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
 .key-guide-title { margin: 0 0 .75rem; font-size: 1.15rem; }
 @media (max-width: 36em) {
   .step { padding: .25rem 0 .75rem; }
