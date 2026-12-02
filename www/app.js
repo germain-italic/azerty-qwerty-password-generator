@@ -22,7 +22,7 @@
     var reveal = document.getElementById('password-reveal');
     var pairControls = document.getElementById('pair-controls');
     var mode = null;
-    var passwordVisible = true;
+    var passwordVisible = false;
     var missingGlyph = '\uFFFD';
     var regenerationTimer = null;
     var keyboardChoiceChanged = false;
