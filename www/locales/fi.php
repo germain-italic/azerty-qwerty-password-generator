@@ -106,6 +106,7 @@ return array(
     'no-ambiguous' => 'Ei sekoittuvia merkkejä (I l 1, O o 0)',
     'strength' => array('Heikko', 'Kohtalainen', 'Vahva', 'Erittäin vahva'),
     'bits' => '≈ %d bittiä',
+    'faq-report' => array('Pyydä näppäimistöasettelua tai ilmoita virheestä', 'Puuttuuko asettelu tai onko näppäin väärin? Kerro asettelu, järjestelmä (Windows, macOS, Linux) ja kyseinen merkki GitHub-ilmoituksessa:', 'avaa ilmoitus'),
     'source-code' => 'Lähdekoodi',
     'kb-js' => array(
         'shift' => 'Vaihto',

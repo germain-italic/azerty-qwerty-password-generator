@@ -103,6 +103,7 @@ return array(
     'no-ambiguous' => '紛らわしい文字を除く（I l 1、O o 0）',
     'strength' => array('弱い', '普通', '強い', 'とても強い'),
     'bits' => '約 %d ビット',
+    'faq-report' => array('キーボード配列のリクエスト・誤りの報告', '配列が足りない、またはキーが違う場合は、配列・OS（Windows、macOS、Linux）・該当する文字を GitHub の Issue でお知らせください：', 'Issue を作成'),
     'source-code' => 'ソースコード',
     'kb-js' => array(
         'shift' => 'Shift',

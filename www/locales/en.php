@@ -107,6 +107,7 @@ return array(
     'no-ambiguous' => 'No look-alike characters (I l 1, O o 0)',
     'strength' => array('Weak', 'Fair', 'Strong', 'Very strong'),
     'bits' => '≈ %d bits',
+    'faq-report' => array('Request a keyboard layout or report an error', 'A layout is missing or a key is wrong? Give the layout, the system (Windows, macOS, Linux) and the character concerned in a GitHub issue:', 'open an issue'),
     'source-code' => 'Source code',
     'kb-js' => array(
         'shift' => 'Shift',

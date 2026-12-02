@@ -106,6 +106,7 @@ return array(
     'no-ambiguous' => 'Keine verwechselbaren Zeichen (I l 1, O o 0)',
     'strength' => array('Schwach', 'Mittel', 'Stark', 'Sehr stark'),
     'bits' => '≈ %d Bit',
+    'faq-report' => array('Tastaturlayout anfragen oder Fehler melden', 'Ein Layout fehlt oder eine Taste stimmt nicht? Nennen Sie Layout, System (Windows, macOS, Linux) und das betroffene Zeichen in einem GitHub-Issue:', 'Issue eröffnen'),
     'source-code' => 'Quellcode',
     'kb-js' => array(
         'shift' => 'Umschalt',

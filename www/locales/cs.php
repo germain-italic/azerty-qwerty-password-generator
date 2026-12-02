@@ -106,6 +106,7 @@ return array(
     'no-ambiguous' => 'Bez zaměnitelných znaků (I l 1, O o 0)',
     'strength' => array('Slabé', 'Střední', 'Silné', 'Velmi silné'),
     'bits' => '≈ %d bitů',
+    'faq-report' => array('Požádat o rozložení klávesnice nebo nahlásit chybu', 'Chybí rozložení nebo je klávesa špatně? Uveďte rozložení, systém (Windows, macOS, Linux) a dotčený znak v hlášení na GitHubu:', 'založit hlášení'),
     'source-code' => 'Zdrojový kód',
     'kb-js' => array(
         'shift' => 'Shift',

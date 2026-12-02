@@ -102,6 +102,7 @@ return array(
     'no-ambiguous' => 'Senza caratteri ambigui (I l 1, O o 0)',
     'strength' => array('Debole', 'Media', 'Forte', 'Molto forte'),
     'bits' => '≈ %d bit',
+    'faq-report' => array('Richiedere un layout di tastiera o segnalare un errore', 'Manca un layout o un tasto è sbagliato? Indica il layout, il sistema (Windows, macOS, Linux) e il carattere in una segnalazione su GitHub:', 'apri una segnalazione'),
     'source-code' => 'Codice sorgente',
     'kb-js' => array(
         'shift' => 'Maiusc',

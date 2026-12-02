@@ -107,6 +107,7 @@ return array(
     'no-ambiguous' => 'Sans caractères ambigus (I l 1, O o 0)',
     'strength' => array('Faible', 'Moyen', 'Solide', 'Très solide'),
     'bits' => '≈ %d bits',
+    'faq-report' => array('Demander une disposition de clavier ou signaler une erreur', 'Une disposition manque ou une touche est fausse ? Indiquez la disposition, le système (Windows, macOS, Linux) et le caractère concerné dans un ticket GitHub :', 'ouvrir un ticket'),
     'source-code' => 'Code source',
     'kb-js' => array(
         'shift' => 'Maj',
