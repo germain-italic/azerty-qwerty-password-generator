@@ -115,9 +115,15 @@ body {
   font-size: .88rem;
 }
 
-.italic-credit {
+.italic-credit,
+.github-link {
   display: inline-flex;
   align-items: center;
+  gap: .4rem;
+}
+
+.italic-logo {
+  display: inline-flex;
   padding: .35rem .5rem;
   border-radius: .25rem;
   background: #fff;
@@ -314,7 +320,11 @@ body {
 
 }
 
-.mastfoot a:not(.italic-credit) { color: #fff; text-decoration: underline; }
+.mastfoot a { color: #fff; }
+.mastfoot a span:last-child { text-decoration: underline; }
 
 .cover-heading { font-size: clamp(1.7rem, 6vw, 2.6rem); font-weight: 600; }
 .cover .lead { font-size: clamp(1rem, 3.6vw, 1.2rem); max-width: 36rem; margin-left: auto; margin-right: auto; }
+.mastfoot { flex-wrap: wrap; }
+.mastfoot > * { white-space: nowrap; }
+@media (max-width: 36em) { .mastfoot > [aria-hidden="true"] { display: none; } }
