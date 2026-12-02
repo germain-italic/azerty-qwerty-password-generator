@@ -298,8 +298,8 @@ body {
   gap: .35rem;
   min-width: 0;
 }
-.pair-source > span,
-.pair-target > span { white-space: nowrap; }
+.pair-source > label,
+.pair-target > label { white-space: nowrap; margin: 0; }
 .pair-source .form-control,
 .pair-target .form-control { min-width: 0; height: 2.4rem; padding: .25rem .4rem; font-size: .85rem; }
 .pair-arrow { color: #ffd54f; font-size: 1.25rem; font-weight: 700; }
@@ -313,3 +313,8 @@ body {
   .pair-arrow { display: none; }
 
 }
+
+.mastfoot a:not(.italic-credit) { color: #fff; text-decoration: underline; }
+
+.cover-heading { font-size: clamp(1.7rem, 6vw, 2.6rem); font-weight: 600; }
+.cover .lead { font-size: clamp(1rem, 3.6vw, 1.2rem); max-width: 36rem; margin-left: auto; margin-right: auto; }

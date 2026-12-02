@@ -75,14 +75,18 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
     <meta property="og:url" content="<?php echo $canonical ?>">
     <meta property="og:title" content="<?php echo htmlspecialchars($locale[$lang]['title'], ENT_QUOTES) ?>">
     <meta property="og:description" content="<?php echo htmlspecialchars($locale[$lang]['description'], ENT_QUOTES) ?>">
-    <meta property="og:image" content="<?php echo $base ?>favicon.svg">
+    <meta property="og:site_name" content="TypeMundo">
+    <meta property="og:image" content="<?php echo $base ?>og-<?php echo $locale[$lang]['lang'] ?>.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
     <meta property="og:locale" content="<?php echo $locale[$lang]['og-locale'] ?>">
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
 
     <script type="application/ld+json"><?php echo json_encode(array(
         '@context' => 'https://schema.org',
         '@type' => 'WebApplication',
-        'name' => $locale[$lang]['title'],
+        'name' => 'TypeMundo',
+        'alternateName' => $locale[$lang]['cover-heading'],
         'description' => $locale[$lang]['description'],
         'url' => $canonical,
         'inLanguage' => $locale[$lang]['lang'],
@@ -90,6 +94,15 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
         'operatingSystem' => 'Any',
         'isAccessibleForFree' => true,
         'offers' => array('@type' => 'Offer', 'price' => '0', 'priceCurrency' => 'EUR'),
+        'author' => array('@type' => 'Organization', 'name' => 'Italic', 'url' => 'https://www.italic.fr/'),
+    ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
+    <script type="application/ld+json"><?php echo json_encode(array(
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'inLanguage' => $locale[$lang]['lang'],
+        'mainEntity' => array_map(function ($qa) {
+            return array('@type' => 'Question', 'name' => $qa[0], 'acceptedAnswer' => array('@type' => 'Answer', 'text' => $qa[1]));
+        }, $locale[$lang]['faq']),
     ), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) ?></script>
 
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.0.0/dist/css/bootstrap.min.css"
@@ -99,6 +112,7 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
     <link href="keyboard.css" rel="stylesheet">
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png">
     <link rel="manifest" href="/site.webmanifest">
     <link rel="mask-icon" href="/favicon.svg" color="#ffd54f">
     <meta name="msapplication-TileColor" content="#ffd54f">
@@ -158,14 +172,14 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
                     </div>
                     <div id="pair-controls" class="pair-controls">
                         <div class="pair-source">
-                            <span><?php echo $locale[$lang]['source-short'] ?> :</span>
+                            <label for="kb-local"><?php echo $locale[$lang]['source-short'] ?></label>
                             <select id="kb-local" class="form-control" aria-label="<?php echo $locale[$lang]['kb-local'] ?>">
                                 <?php keyboardOptions($keyboardLayouts, $lang, $lang === 'FR' ? 'fr-pc' : 'us-pc'); ?>
                             </select>
                         </div>
                         <span class="pair-arrow" aria-hidden="true">→</span>
                         <div class="pair-target">
-                            <span><?php echo $locale[$lang]['target-short'] ?> :</span>
+                            <label for="kb-remote"><?php echo $locale[$lang]['target-short'] ?></label>
                             <select id="kb-remote" class="form-control" aria-label="<?php echo $locale[$lang]['kb-remote'] ?>">
                                 <?php keyboardOptions($keyboardLayouts, $lang, $lang === 'FR' ? 'us-pc' : 'fr-pc'); ?>
                             </select>
@@ -226,6 +240,17 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
                 <h2 class="h5" id="about-title"><?php echo $locale[$lang]['about-title'] ?></h2>
                 <p><?php echo $locale[$lang]['about-1'] ?></p>
                 <p><?php echo $locale[$lang]['about-2'] ?></p>
+                <h2 class="h5"><?php echo $locale[$lang]['uses-title'] ?></h2>
+                <ul>
+                    <?php foreach ($locale[$lang]['uses'] as $use) : ?>
+                    <li><?php echo $use ?></li>
+                    <?php endforeach ?>
+                </ul>
+                <h2 class="h5"><?php echo $locale[$lang]['faq-title'] ?></h2>
+                <?php foreach ($locale[$lang]['faq'] as $qa) : ?>
+                <h3 class="faq-question"><?php echo $qa[0] ?></h3>
+                <p><?php echo $qa[1] ?></p>
+                <?php endforeach ?>
             </section>
 
         </main>
@@ -235,6 +260,8 @@ $canonical = isset($_GET['lang']) ? $base . '?lang=' . $lang : $base;
             <a class="italic-credit" href="https://www.italic.fr/">
                 <img src="/italic-logo.svg" width="78" height="22" alt="Italic">
             </a>
+            <span aria-hidden="true">·</span>
+            <a href="https://github.com/germain-italic/azerty-qwerty-password-generator"><?php echo $locale[$lang]['source-code'] ?></a>
         </footer>
 
     </div>
