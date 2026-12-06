@@ -17,7 +17,7 @@ $languages = array(
 // Public address of the site, never taken from the Host header (cache poisoning); forks set TYPEMUNDO_HOST
 function siteBase() {
     $host = getenv('TYPEMUNDO_HOST');
-    return 'https://' . (is_string($host) && preg_match('/^[a-z0-9.-]+$/i', $host) ? $host : 'www.typemundo.com') . '/';
+    return 'https://' . (is_string($host) && preg_match('/^[a-z0-9.-]+$/i', $host) ? $host : 'typemundo.italic.dev') . '/';
 }
 
 // Strings of a language, completed with English for any missing key.
